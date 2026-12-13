@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUTIL · Padrões sutis (MCR Leve)</title>
+<link rel="stylesheet" href="estilo.css">
+<script src="icones.js"></script>
+</head>
+<body>
+<div class="titulo"><span class="app" data-ico="fio" data-t="14"></span><span id="titulo-tela">SUTIL · Padrões sutis (MCR Leve)</span><span class="ponte">mesmo núcleo de acaso do 15 · MCR</span></div>
+<nav class="fita" id="abas"></nav>
+<div class="corpo">
+  <aside class="vidro barra-lateral" id="ferramentas">
+    <button class="ferr" data-aba="entrada" data-ico="lista" data-t="24" title="Colar uma tabela">Colar</button>
+    <button class="ferr" data-aba="entrada" data-foco="caminho" data-ico="pasta" data-t="24" title="Abrir CSV, TXT ou XLSX">Abrir</button>
+    <button class="ferr" data-aba="mega" data-ico="dado" data-t="24" title="Fonte Mega">Mega</button>
+    <button class="ferr" data-aba="pista" data-ico="alvo" data-t="24" title="Dar uma pista">Pista</button>
+    <button class="ferr" data-acao="achar" data-ico="busca" data-t="24" title="Achar padrões">Achar</button>
+    <button class="ferr" data-aba="pista" data-foco="formula" data-ico="formula" data-t="24" title="Fórmula">Fórmula</button>
+    <button class="ferr" data-aba="achados" data-ico="grafico" data-t="24" title="Gráfico de um achado">Gráfico</button>
+    <button class="ferr" data-aba="ponte" data-ico="compartilhar" data-t="24" title="Mandar ao MCR grande (15)">Ao 15</button>
+    <button class="ferr" data-aba="codigo" data-ico="raiox" data-t="24" title="Varrer o código de um programa">Código</button>
+  </aside>
+  <main class="vidro painel" id="conteudo"><p>Carregando…</p></main>
+  <aside class="vidro painel lado" id="como-ler">
+    <h3>Como ler</h3>
+    <p><b class="pd">"Poucos dados (N):"</b> vem escrito no começo da frase, não só como cor.</p>
+    <p><b>"De cada 100 tabelas embaralhadas, X mostram isso"</b> é a chance de ser sorte, em linguagem do dia a dia.</p>
+    <p>Todos os testes feitos entram na conta: com muitos testes, alguns "achados" saem por sorte e são cortados.</p>
+    <h3>Estados</h3>
+    <p><span class="tag pista">pista não confirmada</span> <span class="tag ok">candidato</span> <span class="tag ok">confirmado no 15</span> <span class="tag def">defeito de dado</span> <span class="tag formato">formato do jogo</span> <span class="tag nao">não passou</span></p>
+    <h3>Seu retorno ensina</h3>
+    <p>"é sorte", "já sabia", "não faz sentido" e "continua desconfiado" vão para o grafo (contrato GEP V1) e mudam a ordem dos achados. A conta do acaso nunca muda.</p>
+  </aside>
+</div>
+<footer class="status" id="status"><span>processador (sem placa de vídeo)</span><span id="st-nucleo">núcleo de acaso v?</span><span id="st-grafo">grafo E:\NERAEL_GEP\sutil.gep.sqlite</span><span id="st-fila">fila do 15: ?</span></footer>
+<div id="modal"><div class="janela-modal" id="modal-corpo"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

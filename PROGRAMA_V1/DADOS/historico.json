@@ -1,0 +1,9 @@
+{
+ "7522e8ce9389": {
+  "quando": "22/11 14:58",
+  "fonte": "C:\\Users\\Douglas\\Downloads\\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso\\22NOV_nerael_causa_raiz_autocorrecao\\dados\\tabela_mcr\\turnos_diag.csv",
+  "testes": 241,
+  "passaram": 178,
+  "linhas": 15152
+ }
+}

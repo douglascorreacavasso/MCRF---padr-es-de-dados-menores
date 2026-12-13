@@ -1,0 +1,16 @@
+# material de referencia baixado da internet (dataset externo, nao vai para o repositorio)
+MATERIAL_BASE/
+# backups locais
+BACKUP_*/
+*.rar
+*.zip
+*.7z
+*.iso
+# ambiente e lixo
+.venv/
+venv/
+__pycache__/
+*.pyc
+~$*
+Thumbs.db
+desktop.ini

@@ -1,0 +1,15 @@
+{
+ "A_taxa": 0.0,
+ "A": "0 de 60 tabelas aleatórias com algum achado",
+ "B_taxa": 0.0,
+ "B": "0 de 20 Megas simuladas com algum achado",
+ "C": "12 de 12 colagens lidas certo",
+ "C_falhas": [],
+ "E_taxa": 0.05,
+ "E": "2 de 40 séries de sensor com algum achado",
+ "D": "esperando o doug: 5 tabelas reais com o achado que ele espera (critério de pronto)",
+ "F": "liberado",
+ "segundos": 38.7,
+ "quando": "2026-11-20 06:56",
+ "episodio": "sutil:ep_1c10225319328abf"
+}
