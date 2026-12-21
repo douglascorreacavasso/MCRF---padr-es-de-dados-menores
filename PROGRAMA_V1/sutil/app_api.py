@@ -232,7 +232,10 @@ class Sutil:
             w = csv.writer(f, delimiter=';'); w.writerow(['familia', 'titulo', 'N', 'p', 'q', 'estado', 'frase'])
             for x in r['passaram'] + r.get('defeitos', []) + r['quase']:
                 w.writerow([_seguro(v) for v in (x.get('familia'), x.get('titulo'), x.get('n'), f"{x.get('p', 0):.6g}", f"{x.get('q', 0):.6g}", x.get('estado'), x.get('frase_final'))])
-        return dict(pasta=pasta, arquivos=['relatorio.md', 'achados.csv'])
+        # PLANO-MELHORIAS-2026-12-21: saída no contrato comum MRC/MRCF (padroes-v1) para o Nerael comparar generalista x especialista
+        with open(os.path.join(pasta, 'saida_padrao.json'), 'w', encoding='utf-8') as f:
+            json.dump(_limpo(saida_padrao(r, self.mega is not None)), f, ensure_ascii=False, indent=1)
+        return dict(pasta=pasta, arquivos=['relatorio.md', 'achados.csv', 'saida_padrao.json'])
 
     def codigo(self, pasta, so_raiz=True):
         """varre o código de um programa (só lê) e grava suspeitas.md / suspeitas.json em SAIDA."""
@@ -272,3 +275,23 @@ def _seguro(v):
     """proteção contra injeção no Excel: célula que começa com = + - @ ganha apóstrofo."""
     s = '' if v is None else str(v)
     return "'" + s if s[:1] in ('=', '+', '-', '@', '\t', '\r') else s
+
+
+def saida_padrao(r, mega=False):
+    """Contrato comum MRC/MRCF 'padroes-v1' (PLANO-MELHORIAS-2026-12-21). Só reorganiza o que a análise já produziu."""
+    if mega:
+        d = r.get('descoberta') or [None, None, 0]
+        tamanho = int(d[2] or 0) + int(r.get('guardada') or 0)
+    else:
+        tamanho = r.get('linhas')
+    achados = []
+    for grupo, lista in (('passou', r.get('passaram', [])), ('defeito_de_dado', r.get('defeitos', [])), ('quase', r.get('quase', []))):
+        for x in lista:
+            achados.append(dict(grupo=grupo, familia=x.get('familia'), titulo=x.get('titulo'), n=x.get('n'),
+                                p=x.get('p'), q=x.get('q'), estado=x.get('estado'), frase=x.get('frase_final')))
+    return dict(contrato='padroes-v1', produtor='MRCF', especialidade='amostras pequenas / micropadroes',
+                tipo_entrada='mega' if mega else 'tabela', origem=r.get('fonte', ''), data=time.strftime('%Y-%m-%dT%H:%M:%S'),
+                tamanho_amostra=tamanho, testes=r.get('testes'), ajuste=r.get('ajuste'),
+                confianca=dict(metodo='q (fdr) por achado; passou = sobreviveu ao ajuste de multiplos testes',
+                               passaram=len(r.get('passaram', [])), quase=len(r.get('quase', []))),
+                padroes_achados=achados)
