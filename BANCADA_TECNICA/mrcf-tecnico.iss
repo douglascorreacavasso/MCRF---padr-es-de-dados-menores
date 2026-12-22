@@ -1,6 +1,6 @@
 ; MRCF Técnico: instalador local, estatística civil, sem motor Mega ou dados.
 #ifndef BuildVersion
-#define BuildVersion "1.1.0"
+#define BuildVersion "1.2.0"
 #endif
 #ifndef Suffix
 #define Suffix "Candidato"
@@ -8,15 +8,15 @@
 #ifndef SetupOut
 #define SetupOut "..\_build_mrcf\setup"
 #endif
-#define ChannelId "douglas.mrcf.tecnico." + Suffix
+#define ChannelId "douglas.mrcf.tecnico.blocos." + Suffix
 [Setup]
 AppId={#ChannelId}
-AppName=MRCF Tecnico {#Suffix}
+AppName=MRCF Tecnico Blocos {#Suffix}
 AppVersion={#BuildVersion}
 VersionInfoVersion={#BuildVersion}
 AppPublisher=Douglas Correa Cavasso
-DefaultDirName={localappdata}\Programs\MRCF Tecnico {#Suffix}
-DefaultGroupName=MRCF Tecnico {#Suffix}
+DefaultDirName={localappdata}\Programs\MRCF Tecnico Blocos {#Suffix}
+DefaultGroupName=MRCF Tecnico Blocos {#Suffix}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -30,13 +30,13 @@ SolidCompression=yes
 SetupLogging=yes
 UninstallDisplayIcon={app}\MRCF-Tecnico.exe
 OutputDir={#SetupOut}
-OutputBaseFilename=MRCF-Tecnico-{#Suffix}-{#BuildVersion}-Windows-x64
+OutputBaseFilename=MRCF-Tecnico-Blocos-{#Suffix}-{#BuildVersion}-Windows-x64
 SetupIconFile=mrcf.ico
 AppUpdatesURL=https://github.com/douglascorreacavasso/MCRF---padr-es-de-dados-menores
 [Files]
 Source: "..\_build_mrcf\dist\MRCF-Tecnico\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{autoprograms}\MRCF Tecnico {#Suffix}"; Filename: "{app}\MRCF-Tecnico.exe"; WorkingDir: "{app}"
+Name: "{autoprograms}\MRCF Tecnico Blocos {#Suffix}"; Filename: "{app}\MRCF-Tecnico.exe"; WorkingDir: "{app}"
 [Run]
 Filename: "{app}\MRCF-Tecnico.exe"; Description: "Abrir MRCF Tecnico"; Flags: nowait postinstall skipifsilent
 [Code]

@@ -17,12 +17,12 @@ function Compile([string]$canal,[string]$ver){
    Set-Content -LiteralPath $v -Value $ver -Encoding ascii
    & $iscc "/DBuildVersion=$ver" "/DSuffix=$canal" "/DSetupOut=$out" $iss *> (Join-Path $out "compilacao-$canal-$ver.log")
    if($LASTEXITCODE){Get-Content -Tail 16 (Join-Path $out "compilacao-$canal-$ver.log");throw "ISCC falhou: $canal"}
-   $setup=Join-Path $out "MRCF-Tecnico-$canal-$ver-Windows-x64.exe"
+   $setup=Join-Path $out "MRCF-Tecnico-Blocos-$canal-$ver-Windows-x64.exe"
    "$((Get-FileHash -LiteralPath $setup).Hash.ToLower())  $(Split-Path $setup -Leaf)" | Set-Content -LiteralPath "$setup.sha256" -Encoding ascii
  } finally {Remove-Item -LiteralPath $iss -ErrorAction SilentlyContinue}
 }
 function Inst([string]$canal,[string]$ver,[string]$log){
- $setup=Join-Path $out "MRCF-Tecnico-$canal-$ver-Windows-x64.exe"
+ $setup=Join-Path $out "MRCF-Tecnico-Blocos-$canal-$ver-Windows-x64.exe"
  (Start-Process -FilePath $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/LOG="'+(Join-Path $out $log)+'"')) -WindowStyle Hidden -PassThru -Wait).ExitCode
 }
 function Smok([string]$app){
@@ -45,6 +45,9 @@ function Probe([string]$app,[string]$data,[bool]$gravar){
     $d=Invoke-RestMethod "$base/api/demo" -TimeoutSec 10
     $r=Invoke-RestMethod "$base/api/analisar" -Method Post -ContentType 'application/json' -Headers @{'X-MRCF-Tecnico'='v1'} -Body (@{dataset=$d;registrar=$true}|ConvertTo-Json -Depth 15 -Compress) -TimeoutSec 15
     if(-not $r.gravado -or $r.resultado.achados[0].estado -ne 'replicado'){throw 'Fixture do EXE instalado não replicou'}
+    $d=Invoke-RestMethod "$base/api/blocos/demo" -TimeoutSec 10
+    $r=Invoke-RestMethod "$base/api/blocos/analisar" -Method Post -ContentType 'application/json' -Headers @{'X-MRCF-Tecnico'='v1'} -Body (@{dataset=$d;registrar=$true;macro=$null}|ConvertTo-Json -Depth 15 -Compress) -TimeoutSec 15
+    if(-not $r.gravado -or $r.resultado.schema -ne 'mrcf.resultado.blocos.v2'){throw 'Prova de blocos no EXE instalado falhou'}
     $s=Invoke-RestMethod "$base/api/estado"
   }
   return $s
@@ -53,35 +56,35 @@ function Probe([string]$app,[string]$data,[bool]$gravar){
  }
 }
 if($QA){
- $ap=Join-Path $env:LOCALAPPDATA 'Programs\MRCF Tecnico QA'
+ $ap=Join-Path $env:LOCALAPPDATA 'Programs\MRCF Tecnico Blocos QA'
  $qaData=Join-Path $out ('qa-persistencia-'+[guid]::NewGuid().ToString('N'))
  if(Test-Path -LiteralPath $ap){throw 'Diretório QA já existente; preservar'}
- Compile 'QA' '1.0.0'
  Compile 'QA' '1.1.0'
- if((Inst 'QA' '1.0.0' 'instalacao-QA-A.log') -ne 0){throw 'Falha instalação QA'}
+ Compile 'QA' '1.2.0'
+ if((Inst 'QA' '1.1.0' 'instalacao-QA-A.log') -ne 0){throw 'Falha instalação QA'}
  Smok $ap
  $r=Probe $ap $qaData $true
- if($r.relatorios -ne 1 -or $r.grafo.eventos -lt 1){throw 'Sem persistência inicial'}
+ if($r.relatorios -ne 2 -or $r.grafo.eventos -lt 1){throw 'Sem persistência inicial'}
  $db=Join-Path $qaData 'relatorios-minimos.sqlite3'
  $sha=(Get-FileHash -LiteralPath $db).Hash
- if((Inst 'QA' '1.1.0' 'instalacao-QA-B.log') -ne 0){throw 'Upgrade QA falhou'}
+ if((Inst 'QA' '1.2.0' 'instalacao-QA-B.log') -ne 0){throw 'Upgrade QA falhou'}
  Smok $ap
  $r=Probe $ap $qaData $false
- if($r.relatorios -ne 1 -or (Get-FileHash -LiteralPath $db).Hash -ne $sha){throw 'Upgrade alterou relatório'}
- if((Inst 'QA' '1.0.0' 'downgrade-QA.log') -eq 0){throw 'Downgrade não bloqueado'}
+ if($r.relatorios -ne 2 -or (Get-FileHash -LiteralPath $db).Hash -ne $sha){throw 'Upgrade alterou relatório'}
+ if((Inst 'QA' '1.1.0' 'downgrade-QA.log') -eq 0){throw 'Downgrade não bloqueado'}
  $un=Start-Process -FilePath (Join-Path $ap 'unins000.exe') -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -WindowStyle Hidden -PassThru -Wait
  if($un.ExitCode -or (Get-FileHash -LiteralPath $db).Hash -ne $sha){throw 'Rollback QA falhou'}
  'QA: HTTP instalado, upgrade, downgrade bloqueado e desinstalação preservando SQLite sintético aprovados.' | Tee-Object -FilePath (Join-Path $out 'qa-resumo.txt')
 }
-Compile 'Candidato' '1.1.0'
+Compile 'Candidato' '1.2.0'
 if($Instalar){
  if(-not $QA){throw 'A instalação precisa da aprovação QA nesta execução'}
- $app=Join-Path $env:LOCALAPPDATA 'Programs\MRCF Tecnico Candidato'
- $data=Join-Path $env:LOCALAPPDATA 'MRCF Tecnico Candidato\Dados'
+ $app=Join-Path $env:LOCALAPPDATA 'Programs\MRCF Tecnico Blocos Candidato'
+ $data=Join-Path $env:LOCALAPPDATA 'MRCF Tecnico Blocos Candidato\Dados'
  if((Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath $data)){throw 'Candidato já existente, não sobrescrever'}
- if((Inst 'Candidato' '1.1.0' 'instalacao-candidato.log') -ne 0){throw 'Falha na instalação local'}
+ if((Inst 'Candidato' '1.2.0' 'instalacao-candidato.log') -ne 0){throw 'Falha na instalação local'}
  Smok $app
  $r=Probe $app '' $false
- if($r.version -ne '1.1.0' -or $r.relatorios -ne 0){throw 'Identidade do perfil diferente'}
- 'MRCF Tecnico Candidato 1.1.0 instalado em pasta separada; HTTP e smoke aprovados.' | Tee-Object -FilePath (Join-Path $out 'local-resumo.txt')
+ if($r.version -ne '1.2.0' -or $r.relatorios -ne 0){throw 'Identidade do perfil diferente'}
+ 'MRCF Tecnico Blocos Candidato 1.2.0 instalado em pasta separada; HTTP e smoke aprovados.' | Tee-Object -FilePath (Join-Path $out 'local-resumo.txt')
 }

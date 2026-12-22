@@ -1,0 +1,131 @@
+{
+  "experimento": "provas sint\u00e9ticas; estimativas amostrais, n\u00e3o garantia populacional",
+  "por_numero_blocos": {
+    "6": {
+      "nulo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "positivo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 20,
+        "qualquer_replicou": 20,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.83887,
+          1.0
+        ]
+      },
+      "inversao": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "deriva": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 20,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      }
+    },
+    "8": {
+      "nulo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "positivo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 20,
+        "qualquer_replicou": 20,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.83887,
+          1.0
+        ]
+      },
+      "inversao": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "deriva": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 20,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      }
+    },
+    "12": {
+      "nulo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "positivo": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 20,
+        "qualquer_replicou": 20,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.83887,
+          1.0
+        ]
+      },
+      "inversao": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 0,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      },
+      "deriva": {
+        "n_tabelas": 20,
+        "cpu_latencia_replicou": 0,
+        "qualquer_replicou": 0,
+        "cpu_latencia_absteve": 20,
+        "ic95_wilson_taxa_qualquer": [
+          0.0,
+          0.16113
+        ]
+      }
+    }
+  }
+}

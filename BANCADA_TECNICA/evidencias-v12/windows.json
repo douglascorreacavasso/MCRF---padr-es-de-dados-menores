@@ -1,0 +1,16 @@
+{
+  "smoke_exe": true,
+  "envelope_v2": "747a055190df6832ee97a1821a69ac68c6b0fd22098b2e53a4584be854cba6f6",
+  "build_bytes": 21366490,
+  "upgrade": true,
+  "local_instalado": true,
+  "resumos_preservados_qa": 2,
+  "ui_esquema_v2": true,
+  "rollback_aprovado": true,
+  "ui_erros_js": 0,
+  "ui_chromium": "159.0.4402.72",
+  "ui_tentativas_ambientais_bloqueadas": 2,
+  "ui_rede_externa_enviada": 0,
+  "setup_sha256": "6d9e1b55b66922000634f419ee6eb9af4c746427749668c985f77988308362e2",
+  "downgrade_bloqueado": true
+}

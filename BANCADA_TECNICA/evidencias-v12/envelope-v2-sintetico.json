@@ -1,0 +1,161 @@
+{
+  "achados": [
+    {
+      "confirmacao": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 1.0,
+        "intervalo": null,
+        "p": 0.001388888888888889,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 0.011574074074074075,
+        "q_decisao": 0.011574074074074075,
+        "rho": 1.0
+      },
+      "deriva": {
+        "cpu_pct": 0.001650920220496441,
+        "latencia_ms": 0.10226994276027616
+      },
+      "descoberta": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 1.0,
+        "intervalo": null,
+        "p": 0.001388888888888889,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 0.011574074074074075,
+        "q_decisao": 0.011574074074074075,
+        "rho": 1.0
+      },
+      "estado": "replicado",
+      "id": "cpu-latencia",
+      "motivo": "criterios_de_replicacao_satisfeitos",
+      "n_confirmacao": 6,
+      "n_descoberta": 6
+    },
+    {
+      "confirmacao": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.0,
+        "intervalo": null,
+        "p": 0.8638888888888889,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 1.0,
+        "q_decisao": 1.0,
+        "rho": -0.5217939320872036
+      },
+      "deriva": {
+        "fila": 0.5290123603738002,
+        "latencia_ms": 0.10226994276027616
+      },
+      "descoberta": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.0,
+        "intervalo": null,
+        "p": 0.7513888888888889,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 1.0,
+        "q_decisao": 1.0,
+        "rho": -0.3142857142857143
+      },
+      "estado": "nao-replicado",
+      "id": "fila-latencia",
+      "motivo": "efeito_ou_direcao",
+      "n_confirmacao": 6,
+      "n_descoberta": 6
+    },
+    {
+      "confirmacao": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.16666666666666666,
+        "intervalo": null,
+        "p": 0.49722222222222223,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 1.0,
+        "q_decisao": 1.0,
+        "rho": 0.028988551782622423
+      },
+      "deriva": {
+        "fila": 0.5290123603738002,
+        "memoria_mb": 1.4195316894510404
+      },
+      "descoberta": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.0,
+        "intervalo": null,
+        "p": 1.0,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 1.0,
+        "q_decisao": 1.0,
+        "rho": -1.0
+      },
+      "estado": "nao-replicado",
+      "id": "fila-memoria",
+      "motivo": "efeito_ou_direcao",
+      "n_confirmacao": 6,
+      "n_descoberta": 6
+    },
+    {
+      "confirmacao": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.5,
+        "intervalo": null,
+        "p": 0.2,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 0.8333333333333335,
+        "q_decisao": 0.8333333333333335,
+        "rho": 0.49507377148833714
+      },
+      "deriva": {
+        "falha": 0.0,
+        "fila": 0.5290123603738002
+      },
+      "descoberta": {
+        "N": 6,
+        "bootstrap_validos": 0,
+        "estabilidade": 0.0,
+        "intervalo": null,
+        "p": 0.8,
+        "perm": "exata",
+        "perm_n": 720,
+        "q": 1.0,
+        "q_decisao": 1.0,
+        "rho": -0.29277002188455997
+      },
+      "estado": "nao-replicado",
+      "id": "fila-falha",
+      "motivo": "efeito_ou_direcao",
+      "n_confirmacao": 6,
+      "n_descoberta": 6
+    }
+  ],
+  "correcao": "BY",
+  "correcao_decisao": "BY",
+  "dominio": "benchmark-tecnico-civil",
+  "event_id": "b18d46a56fc8e4b96c6f364c71f6856be6017a0ff40014af3ae09bae05d0b028",
+  "feedback_macro": {
+    "autoexecutado": false,
+    "estado": "replicado",
+    "hipotese": "cpu-latencia",
+    "origem_fingerprint": "77a067a360e9dd0adca9c3fa2dcdc035b6c1f04634f034311003c3ea5791616d",
+    "proveniencia": "referência declarada pelo operador; não é assinatura autenticada",
+    "schema": "mrcf.feedback.blocos.v2",
+    "versao_emissor": "fixture-1"
+  },
+  "metodo": "blocos-spearman-exato-mc-v2",
+  "schema": "mrcf.resultado.blocos.v2",
+  "total_blocos": "6/6",
+  "total_linhas": "24/24"
+}

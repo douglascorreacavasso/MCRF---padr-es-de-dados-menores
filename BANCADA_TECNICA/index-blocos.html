@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRCF por blocos V1.2</title><link rel="icon" href="/icone.ico">
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#dce9f7;background:#0d1523}body{max-width:1200px;margin:auto;padding:28px}h1{color:#c4e8ff;margin:0}
+section{border:1px solid #38576e;background:#172a3d;border-radius:13px;margin:18px 0;padding:18px}
+p.note{color:#aabcce} textarea{width:100%;height:160px;box-sizing:border-box;padding:12px;background:#0b1624;color:#eef6ff;border:1px solid #587493}#macro{height:90px}
+button,a{display:inline-block;border:1px solid #729bc1;border-radius:6px;padding:10px;margin:4px;color:#e9f5ff;background:#244464;text-decoration:none}
+[hidden]{display:none!important}table{border-collapse:collapse;width:100%;min-width:900px} th,td{padding:8px;text-align:left;border-bottom:1px solid #506784}.table-wrap{overflow:auto}
+</style></head><body>
+<header><h1>MRCF Técnico 1.2.0 · bancada por blocos</h1><p><a href="/">Modo simples 1.1 compatível</a></p></header>
+<section><h2>1. Dois lotes independentes</h2><p class="note">O bloco é a unidade da análise. As linhas dentro do mesmo bloco não aumentam o n estatístico. Dados civis de benchmark, sem pessoas, saúde, finanças ou apostas.</p>
+<label for="entrada">Relatório de medições por bloco (JSON)</label>
+<p><button id="demo">Carregar exemplo sintético V2</button><label>Arquivo local <input id="arquivo" type="file" accept="application/json,.json"></label></p>
+<textarea id="entrada" placeholder="Carregue o exemplo para ver o formato"></textarea>
+<p><label for="macro">Hipótese macro do MRC (opcional, só vínculo de proveniência)</label></p><textarea id="macro" placeholder="Cole o JSON minimizado mrc.hipotese.tecnica.v1. Não inclui dados, caminhos ou execução automática."></textarea>
+<p><label><input type="checkbox" id="registro"> Salvar o relatório mínimo e a transição no grafo desta bancada</label></p>
+<button id="rodar">Comparar descoberta e confirmação</button><a id="exportar" hidden download="mrcf-resultado-blocos-v2.json">Exportar relatório mínimo</a>
+</section>
+<section><h2>2. Evidência</h2><p id="estado" role="status">Nenhum cálculo feito.</p>
+<div class="table-wrap"><table><thead><tr><th>Hipótese</th><th>ρ descoberta</th><th>p / q decisão</th><th>ρ confirmação</th><th>p / q decisão</th><th>Intervalo descritivo C</th><th>Estabilidade D / C</th><th>Estado / motivo</th></tr></thead><tbody id="tabela"></tbody></table></div>
+<p class="note">Intervalo bootstrap por blocos, não garantia de confiança em N pequeno. BH é exploratório; quando selecionado, a decisão continua protegida por BY. Deriva/abstenção não provam ausência de associação.</p>
+</section>
+<script>
+const q=(id)=>document.getElementById(id), status=q('estado');
+const fm=(x)=>typeof x==='number'?x.toFixed(4):'—';
+async function get(url,conf){const r=await fetch(url,conf), j=await r.json();if(!r.ok)throw Error(j.erro||'Erro HTTP');return j;}
+function methodName(s){return s===null?'—':s;}
+q('demo').onclick=async()=>{try{q('entrada').value=JSON.stringify(await get('/api/blocos/demo'),null,2);status.textContent='Exemplo sintético V2 carregado.';}catch(e){status.textContent=e.message}};
+q('arquivo').onchange=async()=>{try{const f=q('arquivo').files[0];if(!f)return;if(f.size>262144)throw Error('Limite: 256 KiB');q('entrada').value=await f.text();status.textContent='JSON local carregado.';}catch(e){status.textContent=e.message;}};
+q('rodar').onclick=async()=>{
+ q('rodar').disabled=true; q('exportar').hidden=true;q('tabela').replaceChildren();status.textContent='Comparando blocos…';
+ try {
+  const macro=q('macro').value.trim(),d=await get('/api/blocos/analisar',{method:'POST',headers:{'Content-Type':'application/json','X-MRCF-Tecnico':'v1'},body:JSON.stringify({dataset:JSON.parse(q('entrada').value),macro:macro?JSON.parse(macro):null,registrar:q('registro').checked})});
+  const r=d.resultado;
+  for(const a of r.achados) {
+   const t=q('tabela').insertRow(),D=a.descoberta,C=a.confirmacao;
+   for(const x of [a.id,fm(D.rho),fm(D.p)+' / '+fm(D.q_decisao),fm(C.rho),fm(C.p)+' / '+fm(C.q_decisao),C.intervalo?C.intervalo.map(fm).join(' a '):'—',fm(D.estabilidade)+' / '+fm(C.estabilidade),a.estado+' · '+a.motivo])t.insertCell().textContent=x;
+  }
+  status.textContent='Blocos '+r.total_blocos+' · linhas '+r.total_linhas+' · '+r.achados.filter(a=>a.estado==='replicado').length+' replicadas · '+r.correcao_decisao+' · '+(d.reuso_cache?'relatório reutilizado':'cálculo novo')+(r.feedback_macro?' · origem macro vinculada':'');
+  if(d.gravado){q('exportar').href='/api/exportar/'+encodeURIComponent(r.event_id);q('exportar').hidden=false;}
+ }catch(e){status.textContent=e.message;}finally{q('rodar').disabled=false;}
+};
+</script></body></html>

@@ -11,10 +11,14 @@ import threading
 import webbrowser
 
 from grafo_aprendizado import GrafoAprendizado
-from motor_tecnico import analisar, canonical, demo, VERSION
+from motor_tecnico import analisar, canonical, demo
+from blocos_tecnicos import Cache, demo as demo_blocos
+VERSION="1.2.0"
 
 WEB=Path(__file__).with_name("index-tecnico.html")
+WEB_BLOCOS=Path(__file__).with_name("index-blocos.html")
 MAX_BODY=65536
+MAX_BODY_BLOCOS=262144
 DATA_MARKER="perfil-mrcf-tecnico-v1.json"
 
 
@@ -23,7 +27,7 @@ def root(explicit=None):
         p=Path(explicit)
     else:
         base=Path(os.environ.get("LOCALAPPDATA",Path.home()))
-        p=base/"MRCF Tecnico Candidato"/"Dados"
+        p=base/"MRCF Tecnico Blocos Candidato"/"Dados"
     if not p.is_absolute() or p.is_symlink():raise ValueError("Use perfil separado absoluto.")
     p=p.resolve(); marker=p/DATA_MARKER
     if p.exists() and not marker.exists() and any(p.iterdir()):
@@ -52,7 +56,8 @@ class Store:
             try:
                 for a in r["achados"]:
                     if a["estado"]=="abster":continue
-                    g.registrar("benchmark-tecnico",a["id"],a["estado"],a["estado"]=="replicado",
+                    origem="benchmark-tecnico-blocos-v2" if r["schema"]=="mrcf.resultado.blocos.v2" else "benchmark-tecnico"
+                    g.registrar(origem,a["id"],a["estado"],a["estado"]=="replicado",
                       evento_id=r["event_id"]+":"+a["id"],contexto={"n_descoberta":a["n_descoberta"],"n_confirmacao":a["n_confirmacao"]})
             finally:g.fechar()
             with closing(sqlite3.connect(self.database)) as c,c:
@@ -78,6 +83,7 @@ class App(ThreadingHTTPServer):
     def __init__(self,p,port):
         self.store=Store(p)
         self.budget=threading.BoundedSemaphore(1)
+        self.cache_blocos=Cache()
         super().__init__(("127.0.0.1",port),Handler)
 
 
@@ -98,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self._local():return self._json(403,{"erro":"Host ou origem não local."})
         if self.path=="/":return self._send(200,WEB.read_bytes(),"text/html; charset=utf-8")
+        if self.path=="/blocos":return self._send(200,WEB_BLOCOS.read_bytes(),"text/html; charset=utf-8")
+        if self.path=="/api/blocos/demo":return self._json(200,demo_blocos())
         if self.path=="/icone.ico":
             return self._send(200,WEB.with_name("mrcf.ico").read_bytes(),"image/x-icon")
         if self.path=="/api/demo":return self._json(200,demo())
@@ -110,18 +118,25 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(404,{"erro":"Rota inexistente nesta bancada."})
     def do_POST(self):
         if not self._local() or self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Origem não autorizada."})
-        if self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
+        blocos=self.path=="/api/blocos/analisar"
+        if not blocos and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
         if not self.server.budget.acquire(blocking=False):return self._json(429,{"erro":"Bancada ocupada."})
         try:
             if self.headers.get_content_type()!="application/json":raise ValueError("É necessário JSON.")
             n=int(self.headers.get("Content-Length","0"))
-            if not 0<n<=MAX_BODY:raise ValueError("JSON vazio ou acima de 64 KiB.")
+            if not 0<n<=(MAX_BODY_BLOCOS if blocos else MAX_BODY):raise ValueError("JSON vazio ou acima do limite da bancada.")
             def strict(pairs):
                 result=dict(pairs)
                 if len(result)!=len(pairs):raise ValueError("Campo duplicado no JSON.")
                 return result
             d=json.loads(self.rfile.read(n),object_pairs_hook=strict)
-            if not isinstance(d,dict) or set(d)!={"dataset","registrar"} or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
+            if not isinstance(d,dict) or set(d)!=expected or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            if blocos:
+                r,reuso=self.server.cache_blocos.run(d["dataset"],d["macro"])
+                if d["registrar"]:self.server.store.save(r)
+                return self._json(200,{"resultado":r,"gravado":d["registrar"],"reuso_cache":reuso,
+                   "metadados":{"unidade":"blocos independentes, não linhas","intervalos":"bootstrap percentil descritivo"}})
             r=analisar(d["dataset"])
             if d["registrar"]:self.server.store.save(r)
             return self._json(200,{"resultado":r,"gravado":d["registrar"],"metadados":{
@@ -139,6 +154,8 @@ def main():
     if a.smoke:
         from prova_tecnica import run
         run()
+        from prova_blocos import run as run_blocos
+        run_blocos()
         return 0
     p=root(a.perfil)
     with App(p,a.porta) as server:

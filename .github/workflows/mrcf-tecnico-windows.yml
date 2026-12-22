@@ -1,7 +1,7 @@
-name: MRCF Técnico - candidato Windows
+name: MRCF Técnico Blocos - candidato Windows
 on:
   push:
-    branches: [experimento/mrcf-tecnico-windows-v1]
+    branches: [experimento/mrcf-blocos-windows-v12]
     paths: ['BANCADA_TECNICA/**', '.github/workflows/mrcf-tecnico-windows.yml']
   workflow_dispatch:
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - name: Prova técnica sintética
         shell: pwsh
         run: |
-          & .\.venv-mrcf\Scripts\python.exe -B -X utf8 BANCADA_TECNICA/prova_tecnica.py --bancada
+          & .\.venv-mrcf\Scripts\python.exe -B -X utf8 BANCADA_TECNICA/prova_blocos.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Gerar EXE e testar instalação, versão e rollback
         shell: pwsh
@@ -37,9 +37,9 @@ jobs:
           if (-not (Test-Path '_build_mrcf/setup/qa-resumo.txt')) { throw 'QA não concluiu' }
       - uses: actions/upload-artifact@v4
         with:
-          name: MRCF-Tecnico-1.1.0-Windows-x64
+          name: MRCF-Tecnico-Blocos-1.2.0-Windows-x64
           path: |
-            _build_mrcf/setup/MRCF-Tecnico-Candidato-1.1.0-Windows-x64.exe
-            _build_mrcf/setup/MRCF-Tecnico-Candidato-1.1.0-Windows-x64.exe.sha256
+            _build_mrcf/setup/MRCF-Tecnico-Blocos-Candidato-1.2.0-Windows-x64.exe
+            _build_mrcf/setup/MRCF-Tecnico-Blocos-Candidato-1.2.0-Windows-x64.exe.sha256
             _build_mrcf/setup/qa-resumo.txt
           if-no-files-found: error

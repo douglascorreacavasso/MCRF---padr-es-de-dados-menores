@@ -1,0 +1,55 @@
+{
+  "treino": 48,
+  "reserva": 48,
+  "candidatos_treino": 192,
+  "familias_treino": [
+    "linear",
+    "cubic",
+    "hill",
+    "plateau"
+  ],
+  "familias_reserva": [
+    "log",
+    "sigmoid",
+    "cross",
+    "piece"
+  ],
+  "perda": [
+    0.7453614899982646,
+    0.13955215065464419
+  ],
+  "controles_nulos": 8,
+  "sinais_fracos": 8,
+  "abstencoes": 46,
+  "casos_elegiveis": 11,
+  "primeira_revisao_baseline": 10,
+  "primeira_revisao_mlp": 10,
+  "por_familia_tabelas_baseline_mlp": {
+    "log": [
+      12,
+      3,
+      3
+    ],
+    "sigmoid": [
+      12,
+      3,
+      3
+    ],
+    "cross": [
+      12,
+      2,
+      2
+    ],
+    "piece": [
+      12,
+      2,
+      2
+    ]
+  },
+  "comum": {
+    "modo": "sombra",
+    "p_q_alterados": false,
+    "ativado": false,
+    "pesos_salvos": false
+  }
+}
