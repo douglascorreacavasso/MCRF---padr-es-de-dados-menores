@@ -35,6 +35,7 @@ class ProgramaSutil(Programa):
             'pista_entender': lambda: S.pista_entender(str(d.get('frase', ''))),
             'pista_testar': lambda: S.pista_testar(str(d.get('frase', ''))),
             'feedback': lambda: S.feedback(str(d['id']), str(d['tipo'])),
+            'aprendizado': lambda: S.aprendizado(),
             'ao15': lambda: S.ao15(),
             'estado15': lambda: S.estado15(),
             'treino': lambda: S.treino(),

@@ -9,6 +9,7 @@ from .leitor import ler_texto, ler_arquivo
 from .analise import analisar
 from . import mega as MG, pista as PI, ponte15, regua as RG
 from .gep_sutil import Aprendiz, NOTAS
+from .uso_do_grafo import UsoDoGrafo
 
 PASTA_MEGA = r'D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_3\Machine_Learning_3\Machine_Learning_2'
 FONTE_MEGA = os.path.join(PASTA_MEGA, 'dados_sena', 'saida_tratada.xlsx')
@@ -35,6 +36,8 @@ class Sutil:
         os.makedirs(dados, exist_ok=True); os.makedirs(saida, exist_ok=True)
         self.cfg = dict(PADRAO_CFG, **self._ler('config.json', {}))
         self.ap = Aprendiz(versao=VERSAO, versao_nucleo=VERSAO_NUCLEO)
+        self.uso = UsoDoGrafo(os.path.join(self.dados, 'grafo-aprendizado.sqlite'), 'SUTIL')     # vale em qualquer PC, com ou sem o disco E:
+        self.familias = {}
         self.tab = None; self.fonte = ''; self.ultima = None; self.episodios = {}; self.mega = None
         self.trava = threading.Lock(); self.regua_estado = self._ler('regua.json', None); self.regua_rodando = False
 
@@ -89,6 +92,7 @@ class Sutil:
 
     def _memoria_e_historico(self, r, achados):
         mem = self._ler('memoria.json', {})
+        self.familias.update({a['id']: str(a.get('familia', '?')) for a in achados})
         for a in achados:
             m = mem.get(a['id'], {})
             if m.get('sorte'): a['ja_disse'] = f"você já disse que é sorte ({m['sorte']} vez{'es' if m['sorte'] > 1 else ''})"
@@ -103,6 +107,10 @@ class Sutil:
         hist[chave] = dict(quando=time.strftime('%d/%m %H:%M'), fonte=r.get('fonte', ''), testes=r['testes'], passaram=len(r['passaram']), linhas=r.get('linhas'))
         self._gravar('historico.json', hist)
 
+    def aprende_local(self): return not self.cfg.get('sem_aprender')
+
+    def aprendizado(self): return dict(sugestoes=self.uso.sugerir('achado', 10), eventos=self.uso.exportar_mnemos())
+
     def feedback(self, aid, tipo):
         if tipo not in NOTAS: raise ValueError('retorno desconhecido')
         mem = self._ler('memoria.json', {}); m = mem.setdefault(aid, {})
@@ -110,6 +118,8 @@ class Sutil:
         else: m['real'] = m.get('real', 0) + 1
         self._gravar('memoria.json', mem)
         out = dict(memoria=m)
+        # família do achado --seu retorno--> real ou sorte. Só a família vai para o grafo, nunca nome de coluna ou valor.
+        if self.aprende_local(): self.uso.passo('familia:' + self.familias.get(aid, '?'), NOTAS[tipo][0] >= 0.5, origem='achado', destino=tipo)
         if self.aprende() and aid in self.episodios:
             out['grafo'] = self.ap.feedback(self.episodios[aid], tipo)
         return out
