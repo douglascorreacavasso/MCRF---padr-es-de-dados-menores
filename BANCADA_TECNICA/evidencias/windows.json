@@ -1,0 +1,16 @@
+{
+  "versao": "1.1.0",
+  "ui_erro_js": 0,
+  "qa_upgrade": true,
+  "qa_bloqueio_downgrade": true,
+  "ui_hipoteses": 4,
+  "ui_externo_enviado": 0,
+  "mrc_modificado": false,
+  "ui_externo_bloqueado": 1,
+  "setup_local_sha256": "c0bba5743a1a6dc691b91ab4c6835eb141bff05428b4886776ced952d5987e97",
+  "exe_instalado": true,
+  "app": "MRCF Tecnico Candidato",
+  "ui_exe_instalado_edge_headless": true,
+  "qa_sqlite_preservado": true,
+  "envelope_http_validacao_independente": true
+}

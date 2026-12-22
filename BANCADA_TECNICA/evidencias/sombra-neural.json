@@ -1,0 +1,51 @@
+{
+  "modo": "sombra: n\u00e3o incluido no instalador, sem alteracao de p/q/estado",
+  "treino_tabelas": 64,
+  "treino_candidatos": 256,
+  "reserva_tabelas": 64,
+  "reserva_candidatos": 256,
+  "familias_treino": [
+    "linear",
+    "cubic",
+    "hill",
+    "plateau"
+  ],
+  "familias_reserva": [
+    "log",
+    "sigmoid",
+    "cross",
+    "piece"
+  ],
+  "perdas": [
+    0.7399433757938969,
+    0.13760486140541633
+  ],
+  "budget1_baseline_q_efeito_estabilidade": 22,
+  "budget1_mlp_com_fallback": 22,
+  "tabelas_com_replica": 26,
+  "tabelas_nulas_incluidas": 12,
+  "abstencoes": 46,
+  "por_familia_tabelas_baseline_mlp": {
+    "log": [
+      16,
+      10,
+      10
+    ],
+    "sigmoid": [
+      16,
+      4,
+      4
+    ],
+    "cross": [
+      16,
+      4,
+      4
+    ],
+    "piece": [
+      16,
+      4,
+      4
+    ]
+  },
+  "promover": false
+}

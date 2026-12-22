@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MRCF Técnico</title><link rel="icon" href="/icone.ico">
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#dce6fa;background:#101623}
+body{max-width:1160px;margin:auto;padding:26px} h1{margin:0;color:#b8daff} small{color:#a8b9d4} section{border:1px solid #354459;background:#192233;border-radius:12px;margin:18px 0;padding:20px}
+textarea{background:#0c1221;color:#e8f5ef;border:1px solid #526784;width:100%;height:235px;box-sizing:border-box;padding:12px;resize:vertical}
+button,a{display:inline-block;border:1px solid #729bc1;border-radius:6px;padding:10px;margin:4px;color:#e9f5ff;background:#244464;text-decoration:none}button:disabled{opacity:.5}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #49576d} .scroll{overflow:auto} .muted{color:#a8b9d4}
+</style></head><body>
+<h1>MRCF Técnico <small>1.1.0 · candidato Windows</small></h1><p>Quatro hipóteses fixas para lotes pequenos de benchmarks de software, com confirmação independente.</p>
+<section><h2>1. Dados de descoberta e confirmação</h2>
+<p class="muted">Use ensaios técnicos civis independentes e chaves opacas. Não envie nomes, textos livres, dados pessoais, financeiros, clínicos ou de apostas. Padrão estatístico não prova causa.</p>
+<p><button id="demo">Carregar exemplo sintético</button><label>Arquivo JSON de benchmark <input id="arquivo" type="file" accept="application/json,.json"></label></p>
+<textarea id="entrada" aria-label="JSON do benchmark" placeholder="Carregue o exemplo sintético para ver o contrato"></textarea>
+<p><label><input id="registro" type="checkbox"> Salvar somente o relatório mínimo e as transições do grafo</label></p>
+<button id="analisar">Analisar e verificar replicação</button><a id="exportar" hidden download="mrcf-resultado-tecnico.json">Exportar relatório mínimo</a>
+</section>
+<section><h2>2. Resultados</h2><p id="status" role="status">Nenhuma análise.</p><p id="grafo" class="muted"></p>
+<div class="scroll"><table><thead><tr><th>Hipótese</th><th>n descoberta</th><th>ρ D</th><th>p D</th><th>q D</th><th>n confirmação</th><th>ρ C</th><th>p C</th><th>q C</th><th>Estado</th></tr></thead><tbody id="achados"></tbody></table></div>
+<p class="muted">p empírico por permutação, sem conhecer o resultado de confirmação. q por Benjamini–Yekutieli em cada lote. “Não replicado” não prova ausência.</p>
+</section>
+<script>
+const e=id=>document.getElementById(id),s=e('status'),out=e('achados');
+function fmt(x){return typeof x==='number'?x.toFixed(4):'—';}
+async function fetchJSON(path,init){const r=await fetch(path,init),j=await r.json();if(!r.ok)throw Error(j.erro||'Falha HTTP');return j;}
+async function graph(){const d=await fetchJSON('/api/estado');e('grafo').textContent='Relatórios registrados: '+d.relatorios+' · eventos no grafo: '+d.grafo.eventos+' · sem treino neural.';}
+e('demo').onclick=async()=>{try{e('entrada').value=JSON.stringify(await fetchJSON('/api/demo'),null,2);s.textContent='Exemplo sintético pronto.';}catch(x){s.textContent=x.message;}};
+e('arquivo').onchange=async()=>{try{const f=e('arquivo').files[0];if(!f)return;if(f.size>65536)throw Error('Limite 64 KiB');e('entrada').value=await f.text();s.textContent='JSON local lido; nenhum relatório salvo.';}catch(x){s.textContent=x.message;}};
+e('analisar').onclick=async()=>{
+  out.replaceChildren();e('exportar').hidden=true;e('analisar').disabled=true;s.textContent='Calculando…';
+  try{
+    const d=await fetchJSON('/api/analisar',{method:'POST',headers:{'Content-Type':'application/json','X-MRCF-Tecnico':'v1'},body:JSON.stringify({dataset:JSON.parse(e('entrada').value),registrar:e('registro').checked})});
+    for(const a of d.resultado.achados){
+      const tr=out.insertRow();
+      for(const x of [a.id,a.n_descoberta,fmt(a.rho_descoberta),fmt(a.p_descoberta),fmt(a.q_descoberta),a.n_confirmacao,fmt(a.rho_confirmacao),fmt(a.p_confirmacao),fmt(a.q_confirmacao),a.estado])tr.insertCell().textContent=x;
+    }
+    s.textContent=d.resultado.achados.filter(a=>a.estado==='replicado').length+' de 4 hipóteses replicadas. '+(d.gravado?'Relatório mínimo salvo.':'Nada foi gravado.');
+    if(d.gravado){e('exportar').href='/api/exportar/'+encodeURIComponent(d.resultado.event_id);e('exportar').hidden=false;}
+    await graph();
+  }catch(x){s.textContent=x.message;}finally{e('analisar').disabled=false;}
+};
+graph().catch(x=>{s.textContent=x.message;});
+</script></body></html>

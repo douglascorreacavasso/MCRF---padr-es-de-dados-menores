@@ -1,0 +1,45 @@
+name: MRCF Técnico - candidato Windows
+on:
+  push:
+    branches: [experimento/mrcf-tecnico-windows-v1]
+    paths: ['BANCADA_TECNICA/**', '.github/workflows/mrcf-tecnico-windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependências isoladas
+        shell: pwsh
+        run: |
+          python -m venv .venv-mrcf
+          & .\.venv-mrcf\Scripts\python.exe -m pip install numpy==2.2.6 pyinstaller==6.22.3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Prova técnica sintética
+        shell: pwsh
+        run: |
+          & .\.venv-mrcf\Scripts\python.exe -B -X utf8 BANCADA_TECNICA/prova_tecnica.py --bancada
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Gerar EXE e testar instalação, versão e rollback
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup indisponível' }
+          & .\BANCADA_TECNICA\build.ps1
+          & .\BANCADA_TECNICA\setup.ps1 -QA
+          if (-not (Test-Path '_build_mrcf/setup/qa-resumo.txt')) { throw 'QA não concluiu' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRCF-Tecnico-1.1.0-Windows-x64
+          path: |
+            _build_mrcf/setup/MRCF-Tecnico-Candidato-1.1.0-Windows-x64.exe
+            _build_mrcf/setup/MRCF-Tecnico-Candidato-1.1.0-Windows-x64.exe.sha256
+            _build_mrcf/setup/qa-resumo.txt
+          if-no-files-found: error

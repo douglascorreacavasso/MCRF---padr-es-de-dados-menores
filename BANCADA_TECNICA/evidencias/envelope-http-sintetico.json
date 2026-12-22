@@ -1,0 +1,56 @@
+{
+  "achados": [
+    {
+      "estado": "replicado",
+      "id": "cpu-latencia",
+      "n_confirmacao": 40,
+      "n_descoberta": 40,
+      "p_confirmacao": 0.0005,
+      "p_descoberta": 0.0005,
+      "q_confirmacao": 0.0041666666666666675,
+      "q_descoberta": 0.0041666666666666675,
+      "rho_confirmacao": 0.9954971857410881,
+      "rho_descoberta": 0.9938086303939963
+    },
+    {
+      "estado": "nao-replicado",
+      "id": "fila-latencia",
+      "n_confirmacao": 40,
+      "n_descoberta": 40,
+      "p_confirmacao": 0.376,
+      "p_descoberta": 0.9985,
+      "q_confirmacao": 0.7833333333333334,
+      "q_descoberta": 1.0,
+      "rho_confirmacao": 0.05466846733437833,
+      "rho_descoberta": -0.43679293337387165
+    },
+    {
+      "estado": "nao-replicado",
+      "id": "fila-memoria",
+      "n_confirmacao": 40,
+      "n_descoberta": 40,
+      "p_confirmacao": 0.209,
+      "p_descoberta": 0.303,
+      "q_confirmacao": 0.5805555555555556,
+      "q_descoberta": 0.9138888888888891,
+      "rho_confirmacao": 0.13789228530389586,
+      "rho_descoberta": 0.08512247744390787
+    },
+    {
+      "estado": "nao-replicado",
+      "id": "fila-falha",
+      "n_confirmacao": 40,
+      "n_descoberta": 40,
+      "p_confirmacao": 0.1395,
+      "p_descoberta": 0.329,
+      "q_confirmacao": 0.5805555555555556,
+      "q_descoberta": 0.9138888888888891,
+      "rho_confirmacao": 0.18029321490521427,
+      "rho_descoberta": 0.0799211453134983
+    }
+  ],
+  "dominio": "benchmark-tecnico-civil",
+  "event_id": "f52b2f258223e744aa53a6a00de3aa0543f83c023e96d84f0e239d23bd7cd8bd",
+  "metodo": "spearman-permutacao-by-confirmacao-v1",
+  "schema": "mrcf.resultado.tecnico.v1"
+}
