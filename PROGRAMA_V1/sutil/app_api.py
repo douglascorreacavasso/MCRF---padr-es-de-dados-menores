@@ -35,7 +35,7 @@ class Sutil:
         os.makedirs(dados, exist_ok=True); os.makedirs(saida, exist_ok=True)
         self.cfg = dict(PADRAO_CFG, **self._ler('config.json', {}))
         self.ap = Aprendiz(versao=VERSAO, versao_nucleo=VERSAO_NUCLEO)
-        self.tab = None; self.fonte = ''; self.ultima = None; self.episodios = {}; self.mega = None
+        self.tab = None; self.fonte = ''; self.ultima = None; self.assinatura_replica = None; self.episodios = {}; self.mega = None
         self.trava = threading.Lock(); self.regua_estado = self._ler('regua.json', None); self.regua_rodando = False
 
     # ------------------------------------------------------------ arquivos do programa
@@ -85,7 +85,44 @@ class Sutil:
         r['fonte'] = self.fonte
         self._memoria_e_historico(r, [x for x in r['passaram'] + r['defeitos'] + r['quase']])
         self.ultima = r; self.mega = None
+        self.assinatura_replica = tuple((c['nome'],c['tipo']) for c in self.tab.colunas)
         return _limpo(r)
+
+    def triagem_replica(self, texto_externo=None, aprender=False, policy='native'):
+        from . import replicacao as R
+        from .analise import impressao
+        tab, ultima = self.tab, self.ultima
+        if (tab is None or ultima is None or ultima.get('impressao')!=impressao(tab) or self.mega is not None
+                or self.assinatura_replica!=tuple((c['nome'],c['tipo']) for c in tab.colunas)):
+
+            raise ValueError('Analise primeiro a tabela atual, fora da bancada Mega.')
+        path=os.path.join(self.dados,'replicacao_r04.sqlite')
+        # Learn/review scores are available for comparison only; neither replaces the native ranking.
+        result=R.ranking(tab,ultima,path,policy=policy)
+        feedback=[]
+        if texto_externo is not None and (not isinstance(texto_externo,str) or len(texto_externo)>200000):
+            raise ValueError('Replicação exige uma tabela colada de até 200 mil caracteres.')
+        if aprender and (texto_externo is None or self.cfg.get('sem_aprender')):
+            raise ValueError('Aprender exige tabela externa explícita e aprendizado habilitado.')
+        written=[]; gep_output={'estado':'sem_escrita'}
+        if texto_externo is not None:
+            external=ler_texto(texto_externo,'replicação R04')
+            rounds=int(ultima['embaralhamentos'])
+            if not 199<=rounds<=9999:
+                raise ValueError('Para replicar sem mudar o controle original, rode a descoberta com 199–9999 embaralhamentos.')
+            feedback=R.validate(tab,ultima,external,rounds=rounds,adjust=ultima['ajuste'])
+            if aprender:
+                written=R.store_feedback(path,feedback)
+                if self.ap.ok and written:
+                    try:
+                        count=self.ap.replicacao_f6(written)
+                        gep_output={'estado':'nativo','episodios':count}
+                    except Exception:
+                        gep_output={'estado':'erro_no_gep; memória local preservada'}
+                elif written: gep_output={'estado':'GEP externo indisponível; memória local preservada'}
+        return _limpo({'politica':policy,'achados_f6':result,'replicacao':feedback,'novos':len(written),
+                       'gep':gep_output,'promovido':False,
+                       'limite':'Somente ordem de revisão. Valores p/q e controles nativos inalterados.'})
 
     def _memoria_e_historico(self, r, achados):
         mem = self._ler('memoria.json', {})

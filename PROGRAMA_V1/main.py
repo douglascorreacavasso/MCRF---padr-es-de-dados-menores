@@ -30,6 +30,7 @@ class ProgramaSutil(Programa):
             'abrir': lambda: S.entrada(caminho=str(d['caminho'])),
             'trocar_tipo': lambda: S.trocar_tipo(str(d['coluna']), str(d['tipo'])),
             'analisar': lambda: S.analisar(),
+            'triagem_replica': lambda: S.triagem_replica(d.get('reserva'), d.get('aprender') is True, d.get('policy','native')),
             'fonte_mega': lambda: S.fonte_mega(),
             'mega': lambda: S.analisar_mega(d.get('inicio'), d.get('fim'), d.get('pista') or None),
             'pista_entender': lambda: S.pista_entender(str(d.get('frase', ''))),

@@ -1,0 +1,70 @@
+{
+  "origin": "synthetic - SciPy Spearman/BH fixtures only",
+  "train": [
+    "linear_mixed",
+    "curved_mixed",
+    "piecewise"
+  ],
+  "holdout": [
+    "reversed",
+    "log_mixed",
+    "sigmoidal",
+    "null"
+  ],
+  "feedback_graph": {
+    "n0-e0-s0": [
+      35,
+      7
+    ],
+    "n0-e0-s1": [
+      2,
+      1
+    ],
+    "n0-e1-s0": [
+      14,
+      0
+    ],
+    "n0-e1-s1": [
+      16,
+      13
+    ],
+    "n1-e0-s0": [
+      129,
+      34
+    ],
+    "n1-e0-s1": [
+      21,
+      21
+    ],
+    "n1-e1-s0": [
+      178,
+      0
+    ],
+    "n1-e1-s1": [
+      74,
+      64
+    ]
+  },
+  "scores": {
+    "native": {
+      "hits": 85,
+      "budget": 180,
+      "null_q05_any": 2
+    },
+    "margin": {
+      "hits": 79,
+      "budget": 180,
+      "null_q05_any": 2
+    },
+    "bounded": {
+      "hits": 116,
+      "budget": 180,
+      "null_q05_any": 2
+    },
+    "learned": {
+      "hits": 136,
+      "budget": 180,
+      "null_q05_any": 2
+    }
+  }
+}

@@ -139,6 +139,20 @@ class Aprendiz(threading.Thread):
             return True
         return self._chamar(f)
 
+    def replicacao_f6(self, registros):
+        """Mantém eventos de replicação separados da avaliação humana e do peso oficial."""
+        def f():
+            g=self.g; nid='sutil:achado_'+TIPOS['F6']
+            with g.lote():
+                for row in registros:
+                    ep=g.episodio(entrada='F6 · verificação em amostra externa',
+                                  nos=[nid, 'sutil:regra_poucos_dados'], origem='replicacao_r04')
+                    g.feedback(ep, 1.0 if row['replicou'] else 0.0,
+                               'replicou' if row['replicou'] else 'não replicou neste lote',
+                               origem='replicacao_r04')
+            return len(registros)
+        return self._chamar(f)
+
     def pesos(self):
         """peso por família (o tipo de achado da família)."""
         return self._chamar(lambda: {f: float(self._var(f'{t}__peso', 1.0)) for f, t in TIPOS.items()})

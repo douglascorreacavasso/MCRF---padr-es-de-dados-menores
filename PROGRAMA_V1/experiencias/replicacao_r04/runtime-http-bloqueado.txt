@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<checkout>/PROGRAMA_V1/main.py", line 10, in <module>
+    from nucleo_app import Programa, preparar_saida_sem_console, ja_aberto, janela_edge  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'nucleo_app'

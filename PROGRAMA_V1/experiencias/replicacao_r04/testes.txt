@@ -1,0 +1,8 @@
+test_all_modes_preserve_pq_and_input (testes.test_replicacao_r04.ReplicacaoR04.test_all_modes_preserve_pq_and_input) ... ok
+test_idempotence_and_bounded_feedback (testes.test_replicacao_r04.ReplicacaoR04.test_idempotence_and_bounded_feedback) ... ok
+test_scope_guards_and_sources_parse (testes.test_replicacao_r04.ReplicacaoR04.test_scope_guards_and_sources_parse) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.315s
+
+OK

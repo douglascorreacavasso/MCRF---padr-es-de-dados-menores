@@ -1,0 +1,54 @@
+...EE
+======================================================================
+ERROR: test_sutil (unittest.loader._FailedTest.test_sutil)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_sutil
+Traceback (most recent call last):
+  File "<python>/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<checkout>/PROGRAMA_V1/testes/test_sutil.py", line 10, in <module>
+    from sutil.analise import analisar
+  File "<checkout>/PROGRAMA_V1/sutil/analise.py", line 7, in <module>
+    from . import familias as F
+  File "<checkout>/PROGRAMA_V1/sutil/familias.py", line 9, in <module>
+    from .acaso import p_embaralhado, rank as _rank, corr as _corr, n_efetivo   # núcleo comum com o MCR
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/PROGRAMA_V1/sutil/acaso.py", line 13, in <module>
+    from mcr_nucleo import (VERSAO_NUCLEO, p_embaralhado, bh, bonferroni, de_cada_100, poucos_dados, rng,  # noqa: E402,F401
+ModuleNotFoundError: No module named 'mcr_nucleo'
+
+
+======================================================================
+ERROR: teste_servidor (unittest.loader._FailedTest.teste_servidor)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: teste_servidor
+Traceback (most recent call last):
+  File "<python>/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<checkout>/PROGRAMA_V1/testes/teste_servidor.py", line 14, in <module>
+    i = api('inicio'); ok('versao' in i, f"início: núcleo {i.get('nucleo')} · grafo {i.get('grafo')}")
+        ^^^^^^^^^^^^^
+  File "<checkout>/PROGRAMA_V1/testes/teste_servidor.py", line 11, in api
+    except urllib.error.HTTPError as e: return {'HTTP': e.code, **json.loads(e.read().decode())}
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.654s
+
+FAILED (errors=2)
