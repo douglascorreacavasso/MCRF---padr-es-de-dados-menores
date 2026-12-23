@@ -1,0 +1,2670 @@
+{
+  "checks": {
+    "stable_accept": true,
+    "stable_coverage": true,
+    "observable_miss_reduction": true,
+    "long_gap": true,
+    "same_point_and_tolerance": true,
+    "future_shock_indistinguishable": true,
+    "http_parity": true,
+    "default_http_parity": true,
+    "old_regressions": true,
+    "no_raw_registration": true
+  },
+  "holdout_total": 84,
+  "summary": {
+    "stable": {
+      "A": {
+        "total": 24,
+        "accepted": 24,
+        "abstained": 0,
+        "covered": 18,
+        "accepted_misses": 6,
+        "coverage": 0.75,
+        "nominal_deviation": 0.15000000000000002,
+        "mae": 0.004578012907115792,
+        "mean_radius": 0.008625390093359329
+      },
+      "B": {
+        "total": 24,
+        "accepted": 24,
+        "abstained": 0,
+        "covered": 21,
+        "accepted_misses": 3,
+        "coverage": 0.875,
+        "nominal_deviation": 0.025000000000000022,
+        "mae": 0.004578012907115792,
+        "mean_radius": 0.009816800428639602
+      }
+    },
+    "observable_break": {
+      "A": {
+        "total": 36,
+        "accepted": 24,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 24,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.19237974805069272,
+        "mean_radius": 0.008681584237588968
+      },
+      "B": {
+        "total": 36,
+        "accepted": 0,
+        "abstained": 36,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    },
+    "future_only": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.3488182482357535,
+        "mean_radius": 0.007736695759289554
+      },
+      "B": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.3488182482357535,
+        "mean_radius": 0.00826626254562292
+      }
+    },
+    "long_gap": {
+      "A": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      },
+      "B": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    },
+    "all": {
+      "A": {
+        "total": 84,
+        "accepted": 60,
+        "abstained": 24,
+        "covered": 18,
+        "accepted_misses": 42,
+        "coverage": 0.3,
+        "nominal_deviation": 0.6000000000000001,
+        "mae": 0.14854675403027412,
+        "mean_radius": 0.00847012888423723
+      },
+      "B": {
+        "total": 84,
+        "accepted": 36,
+        "abstained": 48,
+        "covered": 21,
+        "accepted_misses": 15,
+        "coverage": 0.5833333333333334,
+        "nominal_deviation": 0.31666666666666665,
+        "mae": 0.11932475801666172,
+        "mean_radius": 0.009299954467634042
+      }
+    }
+  },
+  "families": {
+    "stable": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 10,
+        "accepted_misses": 2,
+        "coverage": 0.8333333333333334,
+        "nominal_deviation": 0.06666666666666665,
+        "mae": 0.0035736811993345168,
+        "mean_radius": 0.007736695759289554
+      },
+      "B": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 11,
+        "accepted_misses": 1,
+        "coverage": 0.9166666666666666,
+        "nominal_deviation": 0.016666666666666607,
+        "mae": 0.0035736811993345168,
+        "mean_radius": 0.00826626254562292
+      }
+    },
+    "hetero": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 8,
+        "accepted_misses": 4,
+        "coverage": 0.6666666666666666,
+        "nominal_deviation": 0.2333333333333334,
+        "mae": 0.005582344614897069,
+        "mean_radius": 0.009514084427429102
+      },
+      "B": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 10,
+        "accepted_misses": 2,
+        "coverage": 0.8333333333333334,
+        "nominal_deviation": 0.06666666666666665,
+        "mae": 0.005582344614897069,
+        "mean_radius": 0.011367338311656284
+      }
+    },
+    "level": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.26246370284451265,
+        "mean_radius": 0.008681584237588968
+      },
+      "B": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    },
+    "spike": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.12229579325687288,
+        "mean_radius": 0.008681584237588968
+      },
+      "B": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    },
+    "volatile": {
+      "A": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      },
+      "B": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    },
+    "future_only": {
+      "A": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.3488182482357535,
+        "mean_radius": 0.007736695759289554
+      },
+      "B": {
+        "total": 12,
+        "accepted": 12,
+        "abstained": 0,
+        "covered": 0,
+        "accepted_misses": 12,
+        "coverage": 0.0,
+        "nominal_deviation": 0.9,
+        "mae": 0.3488182482357535,
+        "mean_radius": 0.00826626254562292
+      }
+    },
+    "long_gap": {
+      "A": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      },
+      "B": {
+        "total": 12,
+        "accepted": 0,
+        "abstained": 12,
+        "covered": 0,
+        "accepted_misses": 0,
+        "coverage": null,
+        "nominal_deviation": null,
+        "mae": null,
+        "mean_radius": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "family": "stable",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0030618344850066514,
+        "radius": 0.006922347713426171,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0030618344850066514,
+        "radius": 0.009431227542888375,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.004513636272562204,
+        "radius": 0.008513895666398945,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.004513636272562204,
+        "radius": 0.014142569595995838,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.263913307352556,
+        "radius": 0.00809185297839017,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12127138540098473,
+        "radius": 0.00809185297839017,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34956508105179446,
+        "radius": 0.006922347713426171,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34956508105179446,
+        "radius": 0.009431227542888375,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 0,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0002525327454973184,
+        "radius": 0.0062207821672555855,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0002525327454973184,
+        "radius": 0.00792157348578748,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0017739125957037087,
+        "radius": 0.007551562846894895,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0017739125957037087,
+        "radius": 0.011651756897970387,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2588243127832414,
+        "radius": 0.00792157348578748,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.1239975572242772,
+        "radius": 0.00792157348578748,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3440708852019565,
+        "radius": 0.0062207821672555855,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3440708852019565,
+        "radius": 0.00792157348578748,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 1,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0008218722332768614,
+        "radius": 0.008388891016666315,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0008218722332768614,
+        "radius": 0.008388891016666315,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0027273038102152702,
+        "radius": 0.008147537789921805,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0027273038102152702,
+        "radius": 0.011559274010868828,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2598853202551452,
+        "radius": 0.008634679607464169,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12625747547794466,
+        "radius": 0.008634679607464169,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.346296513601472,
+        "radius": 0.008388891016666315,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.346296513601472,
+        "radius": 0.008388891016666315,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 2,
+      "split": "train",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0010914062473516145,
+        "radius": 0.00604855688363746,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0010914062473516145,
+        "radius": 0.00604855688363746,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0018689730417585449,
+        "radius": 0.00862629711640444,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0018689730417585449,
+        "radius": 0.008654438999358739,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.25923576714139446,
+        "radius": 0.00705100586569427,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12604351435456868,
+        "radius": 0.00705100586569427,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3468176013338286,
+        "radius": 0.00604855688363746,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3468176013338286,
+        "radius": 0.00604855688363746,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 3,
+      "split": "train",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0013862889624393438,
+        "radius": 0.0075043610242837835,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0013862889624393438,
+        "radius": 0.0075043610242837835,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002847147367592147,
+        "radius": 0.01120176907875698,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002847147367592147,
+        "radius": 0.011838939137733434,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2585455058109854,
+        "radius": 0.009742166954125503,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12799639264466398,
+        "radius": 0.009742166954125503,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34576579945874014,
+        "radius": 0.0075043610242837835,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34576579945874014,
+        "radius": 0.0075043610242837835,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 4,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.001867014273429561,
+        "radius": 0.005015609247427342,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.001867014273429561,
+        "radius": 0.005015609247427342,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002114326355552216,
+        "radius": 0.007137626568420964,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002114326355552216,
+        "radius": 0.007778715972948817,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.26220615936517383,
+        "radius": 0.005295044245789486,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12108588804689652,
+        "radius": 0.005295044245789486,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34690704763028757,
+        "radius": 0.005015609247427342,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34690704763028757,
+        "radius": 0.005015609247427342,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 5,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0034717748807106615,
+        "radius": 0.007996570775264849,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0034717748807106615,
+        "radius": 0.007996570775264849,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.005208220247729394,
+        "radius": 0.01188399996884074,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.005208220247729394,
+        "radius": 0.01188399996884074,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2644211246303915,
+        "radius": 0.010467674351565232,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12173580536717649,
+        "radius": 0.010467674351565232,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3506752354678251,
+        "radius": 0.007996570775264849,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3506752354678251,
+        "radius": 0.007996570775264849,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 6,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.010198329517219778,
+        "radius": 0.009473000279949096,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.010198329517219778,
+        "radius": 0.009473000279949096,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.015947091411682136,
+        "radius": 0.009811904992952305,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.015947091411682136,
+        "radius": 0.009811904992952305,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.27084193194613126,
+        "radius": 0.011348142306488179,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.11453927753783634,
+        "radius": 0.011348142306488179,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.35677228347294787,
+        "radius": 0.009473000279949096,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.35677228347294787,
+        "radius": 0.009473000279949096,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 7,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.003400729966575996,
+        "radius": 0.006988458131755798,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.003400729966575996,
+        "radius": 0.0072222282551957775,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.004841107416452391,
+        "radius": 0.011049601049786447,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.004841107416452391,
+        "radius": 0.012274416335865148,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2610008414643065,
+        "radius": 0.0072222282551957775,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12440543233984505,
+        "radius": 0.0072222282551957775,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3490450866087301,
+        "radius": 0.006988458131755798,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3490450866087301,
+        "radius": 0.0072222282551957775,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 8,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0009694190129738995,
+        "radius": 0.010763888709639364,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0009694190129738995,
+        "radius": 0.010763888709639364,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002231732051575419,
+        "radius": 0.011181873282712793,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.002231732051575419,
+        "radius": 0.011181873282712793,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.25906515391268364,
+        "radius": 0.011454598402112718,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.127175473795055,
+        "radius": 0.011454598402112718,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3460071027625617,
+        "radius": 0.010763888709639364,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3460071027625617,
+        "radius": 0.010763888709639364,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 9,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.007329407561488611,
+        "radius": 0.008974777984995406,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.007329407561488611,
+        "radius": 0.009576560626658953,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.012120835669017744,
+        "radius": 0.009139609502324682,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.012120835669017744,
+        "radius": 0.013451218151384297,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2666305089255606,
+        "radius": 0.009576560626658953,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.11675205175978033,
+        "radius": 0.009576560626658953,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.35210884756910144,
+        "radius": 0.008974777984995406,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.35210884756910144,
+        "radius": 0.009576560626658953,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 10,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.0075587062554088365,
+        "radius": 0.0074678313094444036,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0075587062554088365,
+        "radius": 0.01298707998034125,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.011067660113925086,
+        "radius": 0.00972584782501502,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.011067660113925086,
+        "radius": 0.02119322555524972,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.26725842521076315,
+        "radius": 0.007594459774316252,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.11853966559958017,
+        "radius": 0.007594459774316252,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3541261924886446,
+        "radius": 0.0074678313094444036,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3541261924886446,
+        "radius": 0.01298707998034125,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 11,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 1,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0014256456102394355,
+        "radius": 0.009300138061572049,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0014256456102394355,
+        "radius": 0.009300138061572049,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0017913472384216303,
+        "radius": 0.01004409594342934,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0017913472384216303,
+        "radius": 0.012800852841249865,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2602646553488661,
+        "radius": 0.009552095071827563,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.1251500959144893,
+        "radius": 0.009552095071827563,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34746127728812365,
+        "radius": 0.009300138061572049,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34746127728812365,
+        "radius": 0.009300138061572049,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 12,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 2,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.000740904709087777,
+        "radius": 0.006225236934486318,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.000740904709087777,
+        "radius": 0.006225236934486318,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.001985026030769579,
+        "radius": 0.008405209098690315,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.001985026030769579,
+        "radius": 0.009605437682718643,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2571407131978178,
+        "radius": 0.006667696609280979,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12323229154845675,
+        "radius": 0.006667696609280979,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3415236685760496,
+        "radius": 0.006225236934486318,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3415236685760496,
+        "radius": 0.006225236934486318,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 13,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 3,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.003945306509160249,
+        "radius": 0.0073298148255594095,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.003945306509160249,
+        "radius": 0.0073298148255594095,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.0067998850549656625,
+        "radius": 0.006453874609622346,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.0067998850549656625,
+        "radius": 0.006453874609622346,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.2620209923841781,
+        "radius": 0.008013261888759273,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12213589957553099,
+        "radius": 0.008013261888759273,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34887693435363215,
+        "radius": 0.0073298148255594095,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.34887693435363215,
+        "radius": 0.0073298148255594095,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 14,
+      "split": "holdout",
+      "precision": "alta",
+      "scale_group": 4,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "stable",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0005906471332800539,
+        "radius": 0.005800661827096852,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 0.0005906471332800539,
+        "radius": 0.005800661827096852,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "hetero",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": true,
+        "err": 3.375642108141597e-05,
+        "radius": 0.0081336012085973,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": true,
+        "covered": true,
+        "err": 3.375642108141597e-05,
+        "radius": 0.0081336012085973,
+        "within_tolerance": true
+      }
+    },
+    {
+      "family": "level",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.26016842193729317,
+        "radius": 0.007245082364947715,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "spike",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.12480124495316365,
+        "radius": 0.007245082364947715,
+        "within_tolerance": true
+      },
+      "B": {
+        "accepted": false,
+        "reason": "ruptura_observada_ou_extremo",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "volatile",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "incerteza_acima_tolerancia",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    },
+    {
+      "family": "future_only",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3465495031523987,
+        "radius": 0.005800661827096852,
+        "within_tolerance": false
+      },
+      "B": {
+        "accepted": true,
+        "covered": false,
+        "err": 0.3465495031523987,
+        "radius": 0.005800661827096852,
+        "within_tolerance": false
+      }
+    },
+    {
+      "family": "long_gap",
+      "i": 15,
+      "split": "holdout",
+      "precision": "baixa",
+      "scale_group": 0,
+      "A": {
+        "accepted": false,
+        "reason": "calibracao_insuficiente",
+        "covered": null,
+        "err": null,
+        "radius": null
+      },
+      "B": {
+        "accepted": false,
+        "reason": "baseline_abstained",
+        "covered": null,
+        "err": null,
+        "radius": null
+      }
+    }
+  ],
+  "guards": {
+    "target": 422,
+    "origin": 422,
+    "register": 422,
+    "family": 422,
+    "group": 422
+  },
+  "scope": "synthetic temporal empirical calibration; no guarantee under dependence",
+  "original": "MRCF 1.3.0 micro forecast untouched"
+}
