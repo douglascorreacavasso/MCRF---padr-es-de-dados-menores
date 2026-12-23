@@ -14,6 +14,7 @@ from grafo_aprendizado import GrafoAprendizado
 from motor_tecnico import analisar, canonical, demo
 from blocos_tecnicos import Cache, demo as demo_blocos
 from micro_series import analisar_micro
+from micro_incerteza import analisar_incerteza
 VERSION="1.3.0-micro-candidate"
 
 WEB=Path(__file__).with_name("index-tecnico.html")
@@ -128,19 +129,24 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local() or self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Origem não autorizada."})
         blocos=self.path=="/api/blocos/analisar"
         micro=self.path=="/api/micro/analisar"
-        if not blocos and not micro and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
+        uncertainty=self.path=="/api/micro/incerteza"
+        if not blocos and not micro and not uncertainty and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
         if not self.server.budget.acquire(blocking=False):return self._json(429,{"erro":"Bancada ocupada."})
         try:
             if self.headers.get_content_type()!="application/json":raise ValueError("É necessário JSON.")
             n=int(self.headers.get("Content-Length","0"))
-            if not 0<n<=(MAX_BODY_BLOCOS if blocos or micro else MAX_BODY):raise ValueError("JSON vazio ou acima do limite da bancada.")
+            if not 0<n<=(MAX_BODY_BLOCOS if blocos or micro or uncertainty else MAX_BODY):raise ValueError("JSON vazio ou acima do limite da bancada.")
             def strict(pairs):
                 result=dict(pairs)
                 if len(result)!=len(pairs):raise ValueError("Campo duplicado no JSON.")
                 return result
             d=json.loads(self.rfile.read(n),object_pairs_hook=strict)
-            expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
+            expected={"dataset","registrar","macro"} if blocos else ({"dataset","registrar","synthetic"} if uncertainty else {"dataset","registrar"})
             if not isinstance(d,dict) or set(d)!=expected or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            if uncertainty:
+                if d["registrar"] is not False:raise ValueError("Bancada de incerteza sem registro")
+                r=analisar_incerteza(d["dataset"],synthetic=d["synthetic"])
+                return self._json(200,{"resultado":r,"gravado":False})
             if micro:
                 r=analisar_micro(d["dataset"])
                 if d["registrar"]:self.server.store.save_micro(r)
