@@ -13,7 +13,8 @@ import webbrowser
 from grafo_aprendizado import GrafoAprendizado
 from motor_tecnico import analisar, canonical, demo
 from blocos_tecnicos import Cache, demo as demo_blocos
-VERSION="1.2.0"
+from micro_series import analisar_micro
+VERSION="1.3.0-micro-candidate"
 
 WEB=Path(__file__).with_name("index-tecnico.html")
 WEB_BLOCOS=Path(__file__).with_name("index-blocos.html")
@@ -62,6 +63,13 @@ class Store:
             finally:g.fechar()
             with closing(sqlite3.connect(self.database)) as c,c:
                 c.execute("INSERT OR IGNORE INTO laudos VALUES(?,?)",(r["event_id"],canonical(r).decode()))
+    def save_micro(self,r):
+        # Store only aggregate schema, counts and hash, not raw input or coordinates.
+        summary={"schema":r["schema"],"event_id":r["event_id"],"total":len(r["series"]),
+                 "previstos":sum(x["forecast"]["status"]=="previsto" for x in r["series"])}
+        with self.lock, closing(sqlite3.connect(self.database)) as c,c:
+            c.execute("CREATE TABLE IF NOT EXISTS micro_laudos(id TEXT PRIMARY KEY,relatorio TEXT NOT NULL)")
+            c.execute("INSERT OR IGNORE INTO micro_laudos VALUES(?,?)",(r["event_id"],canonical(summary).decode()))
     def summary(self):
         with self.lock,closing(sqlite3.connect(self.database)) as c:
             n=c.execute("SELECT count(*) FROM laudos").fetchone()[0]
@@ -119,12 +127,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local() or self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Origem não autorizada."})
         blocos=self.path=="/api/blocos/analisar"
-        if not blocos and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
+        micro=self.path=="/api/micro/analisar"
+        if not blocos and not micro and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
         if not self.server.budget.acquire(blocking=False):return self._json(429,{"erro":"Bancada ocupada."})
         try:
             if self.headers.get_content_type()!="application/json":raise ValueError("É necessário JSON.")
             n=int(self.headers.get("Content-Length","0"))
-            if not 0<n<=(MAX_BODY_BLOCOS if blocos else MAX_BODY):raise ValueError("JSON vazio ou acima do limite da bancada.")
+            if not 0<n<=(MAX_BODY_BLOCOS if blocos or micro else MAX_BODY):raise ValueError("JSON vazio ou acima do limite da bancada.")
             def strict(pairs):
                 result=dict(pairs)
                 if len(result)!=len(pairs):raise ValueError("Campo duplicado no JSON.")
@@ -132,6 +141,10 @@ class Handler(BaseHTTPRequestHandler):
             d=json.loads(self.rfile.read(n),object_pairs_hook=strict)
             expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
             if not isinstance(d,dict) or set(d)!=expected or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            if micro:
+                r=analisar_micro(d["dataset"])
+                if d["registrar"]:self.server.store.save_micro(r)
+                return self._json(200,{"resultado":r,"gravado":d["registrar"]})
             if blocos:
                 r,reuso=self.server.cache_blocos.run(d["dataset"],d["macro"])
                 if d["registrar"]:self.server.store.save(r)

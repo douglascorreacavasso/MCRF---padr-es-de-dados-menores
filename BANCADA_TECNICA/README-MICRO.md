@@ -1,0 +1,13 @@
+# MRCF 1.3 micro — candidato, sem promoção
+
+Base V1.2: ada84362b8f20567d72ea692e0cb285d3252ea63. Implementação aditiva, sem mudar motores originais de associação por blocos nem migrar bancos. Nova rota local POST /api/micro/analisar, com cabeçalho X-MRCF-Tecnico: v1, JSON {dataset,registrar}. O contrato dataset é series-experience/v1: séries id/group/unit_x/unit_y/samples[{x,y}]/split e precision opcional alta ou baixa. y=null para ausências; último y pode ser null para previsão. Cada grupo pertence a um split, famílias/labels são recusados. Persistência separada micro_laudos somente com hash e contagens, sem amostras. Não é aprendizado neural; experiências independentes de validação.
+
+Curvatura de gráfico por interpolação 3 pontos irregulares, derivadas e extremos candidatos, sem atravessar faltantes/lacunas; função parametric_curvature(t,x,y) utiliza derivadas locais quando unidades de x,y são comparáveis. Valores ruidosos/quantizados podem produzir falsos extremos. Previsão de um passo com comparação persistência/linear/quadrática em prefixo histórico; seleção antes da calibração e banda empírica de resíduos temporais posteriores; abstenção por largura da faixa e suporte. Alta = 2%, baixa = 15% da amplitude robusta do prefixo (quantis 5 e 95). Não há garantia universal de cobertura conformal em séries temporais dependentes.
+
+## Reprodução
+No ambiente Python com NumPy já disponível, executar a partir de BANCADA_TECNICA: `python -B prova_micro.py CAMINHO_ABSOLUTO_DE_NOVA_PASTA_VAZIA`. A pasta deve existir e estar vazia. O código usa porta loopback temporária e perfis SQLite descartáveis. Nenhum hardware, arquivo de usuário, fila real ou download envolvido. As provas V1/V1.2 originais também passaram no Windows usando o próprio App HTTP e SQLite: prova_tecnica.run() e prova_blocos.run().
+
+## Resultado sintético
+156 séries, 13 famílias, 3 seeds, dois splits e duas precisões. Holdout alta: 27/39 aceitas, 27 dentro tolerância/faixa; 12 abstidas; MAE normalizada 0,000151 vs 0,027414 baseline na mesma amostra. Holdout baixa: 30/39 aceitas, 30 dentro tolerância/faixa; 9 abstidas; MAE 0,001378 vs 0,026490 baseline na mesma amostra. Não alegamos ganho em séries excluídas. Algumas famílias analíticas repetem estrutura entre seeds; isso não equivale a generalização para séries reais. Testes analíticos de curvatura, círculo, inflexão zero e faltantes, recusa grupo cruzado e labels, invariância do alvo, registro idempotente e regressões anteriores aprovados. Ver evidências sintéticas.
+
+Rollback: permanecer no commit base; não há alteração de main, instalador, serviço, fila ou dados reais.
