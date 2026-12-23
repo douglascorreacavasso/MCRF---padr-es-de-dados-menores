@@ -1,0 +1,16 @@
+{
+  "schema": "mrcf-r4-interruption/v1",
+  "status": "interrupted-no-result",
+  "prereg_sha256": "ba6900a2734825eb5d23e1071ba8dec97bd6752c67426d714929aa61aabd9922",
+  "source_sha256": "7361b7b856add5c59191924644bd8806494db8a812734acf0f1c29954a034bbc",
+  "development_completion_observed": true,
+  "holdout_started": true,
+  "holdout_completion_verified": false,
+  "durable_case_count": 0,
+  "verified_metric_count": 0,
+  "output_directory_empty_after_reconnect": true,
+  "active_runner_after_reconnect": false,
+  "rerun": false,
+  "candidate_promoted": false,
+  "note": "Cloud transport disconnected; recovery timeout. Reattached once and verified empty output directory, no active Python runner. Preserve experiment design and source only. No inference from incomplete run."
+}
