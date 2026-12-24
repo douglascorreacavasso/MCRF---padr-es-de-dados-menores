@@ -42,8 +42,8 @@ def design(seed):
     yi=(yo+ys*(fun(u)+rng.normal(0,sigma,65))).tolist()
     # Truth is analytical integral in the transformed coordinates.
     truth=float(xs*(yo+ys*integral));missing=yn.copy();missing[31]=None
-    gapx=x[:28]+x[35:];gapy=yn[:28]+yn[35:]
-    # Deletion of 7 yields even count; guard also explicitly verifies large gap.
+    gapx=x[:28]+x[36:];gapy=yn[:28]+yn[36:]
+    # Eight deleted points preserve odd count; large-gap guard is the reason.
     pulse_area=.5*1.5*(max(y)-min(y))*(x[31]-x[30])
     return kind,dict(clean=(x,y,truth),noisy=(x,yn,truth),irregular=(xx,yi,truth),
                      missing=(x,missing,truth),time_gap=(gapx,gapy,truth),hidden_pulse=(x,y,truth+pulse_area))
@@ -69,10 +69,15 @@ def measure(x,y):
         c=trap-float(np.sum(h**3*(d2[:-1]+d2[1:])/24))
     return {"A":trap,"B":simp,"C":c},(sx,sy,float(b[0])),1,"measured"
 def evaluate(seed,regimes,radii=None):
-    kind,fixtures=design(seed);rows=[]
+    kind,fixtures=design(seed);rows=[];cache={}
     for reg in regimes:
         x,y,truth=fixtures[reg]
-        pred,scale,calls,reason=measure(x,y);results={}
+        key=sha(canon([x,y]))
+        if key in cache:
+            pred,scale,_,reason=cache[key];calls=0
+        else:
+            pred,scale,calls,reason=measure(x,y);cache[key]=(pred,scale,calls,reason)
+        results={}
         for m,v in pred.items():
             e=abs(v-(truth/scale[0]-scale[2])/scale[1]) if v is not None and scale else None
             rad=None if radii is None else radii[m];accept=e is not None and (rad is None or rad<=.02)
@@ -81,7 +86,7 @@ def evaluate(seed,regimes,radii=None):
                         "useful":None if rad is None else bool(accept and e<=.005)}
         rows.append({"id":f"micro-r9-{seed}-{reg}","seed":seed,"family":kind,"regime":reg,
                      "partition":"calibration" if radii is None else "quadrature_holdout",
-                     "input_sha256":sha(canon([x,y])),"native_calls":calls,"reason":reason,"methods":results})
+                     "input_sha256":key,"native_calls":calls,"reason":reason,"methods":results})
     return rows
 def checkpoint(seed,regimes,radii,pin):
     p=OUT/f"seed-{seed}.json"
