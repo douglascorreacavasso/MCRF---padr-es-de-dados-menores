@@ -14,10 +14,12 @@ from grafo_aprendizado import GrafoAprendizado
 from motor_tecnico import analisar, canonical, demo
 from blocos_tecnicos import Cache, demo as demo_blocos
 from micro_series import analisar_micro
-VERSION="1.3.0-micro-candidate"
+from experience_viewer import Attachment, MAX_BODY_EXPERIENCE
+VERSION="1.3.1-experience-viewer-candidate"
 
 WEB=Path(__file__).with_name("index-tecnico.html")
 WEB_BLOCOS=Path(__file__).with_name("index-blocos.html")
+WEB_EXPERIENCIAS=Path(__file__).with_name("index-experiencias.html")
 MAX_BODY=65536
 MAX_BODY_BLOCOS=262144
 DATA_MARKER="perfil-mrcf-tecnico-v1.json"
@@ -88,8 +90,9 @@ class Store:
 class App(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=8
-    def __init__(self,p,port):
+    def __init__(self,p,port,experience_pins=None):
         self.store=Store(p)
+        self.experience=Attachment(experience_pins)
         self.budget=threading.BoundedSemaphore(1)
         self.cache_blocos=Cache()
         super().__init__(("127.0.0.1",port),Handler)
@@ -113,6 +116,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local():return self._json(403,{"erro":"Host ou origem não local."})
         if self.path=="/":return self._send(200,WEB.read_bytes(),"text/html; charset=utf-8")
         if self.path=="/blocos":return self._send(200,WEB_BLOCOS.read_bytes(),"text/html; charset=utf-8")
+        if self.path=="/experiencias":return self._send(200,WEB_EXPERIENCIAS.read_bytes(),"text/html; charset=utf-8")
+        if self.path=="/api/experiencias":return self._json(200,self.server.experience.status())
         if self.path=="/api/blocos/demo":return self._json(200,demo_blocos())
         if self.path=="/icone.ico":
             return self._send(200,WEB.with_name("mrcf.ico").read_bytes(),"image/x-icon")
@@ -126,6 +131,8 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(404,{"erro":"Rota inexistente nesta bancada."})
     def do_POST(self):
         if not self._local() or self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Origem não autorizada."})
+        if self.path in ("/api/experiencias/vincular","/api/experiencias/desvincular"):
+            return self._experience_post()
         blocos=self.path=="/api/blocos/analisar"
         micro=self.path=="/api/micro/analisar"
         if not blocos and not micro and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
@@ -156,6 +163,30 @@ class Handler(BaseHTTPRequestHandler):
                "q":"Benjamini-Yekutieli, separadamente por lote (4 hipóteses fixas)",
                "permutacoes":1999,"escopo":"associação, não causalidade; hipótese ausente não prova ausência"}})
         except (ValueError,TypeError,TimeoutError,RecursionError,OverflowError) as e:return self._json(422,{"erro":str(e)})
+        finally:self.server.budget.release()
+
+
+    def _experience_post(self):
+        expected=f"http://127.0.0.1:{self.server.server_port}"
+        if self.headers.get("Origin")!=expected:return self._json(403,{"erro":"Origem local explícita necessária."})
+        if not self.server.budget.acquire(blocking=False):return self._json(429,{"erro":"Bancada ocupada."})
+        try:
+            if self.headers.get_content_type()!="application/json" or self.headers.get("Transfer-Encoding"):
+                raise ValueError("contrato")
+            lengths=self.headers.get_all("Content-Length") or []
+            if len(lengths)!=1:raise ValueError("comprimento")
+            n=int(lengths[0]);limit=MAX_BODY_EXPERIENCE if self.path.endswith("/vincular") else 1024
+            if not 0<n<=limit:raise ValueError("limite")
+            from cloud_r9.transfer import strict_load
+            raw=self.rfile.read(n)
+            if len(raw)!=n:raise ValueError("incompleto")
+            d=strict_load(raw)
+            if self.path.endswith("/desvincular"):
+                if d!={}:raise ValueError("contrato")
+                return self._json(200,self.server.experience.detach())
+            return self._json(200,self.server.experience.attach(d))
+        except (ValueError,TypeError,KeyError,AttributeError,TimeoutError,RecursionError,OverflowError):
+            return self._json(422,{"erro":"Vínculo recusado: formato, tamanho, proveniência ou integridade não conferem."})
         finally:self.server.budget.release()
 
 
