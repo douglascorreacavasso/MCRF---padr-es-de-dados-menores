@@ -1,0 +1,3 @@
+# Backup experimental R13 — REPROVADA (26/27), NÃO PROMOVER
+Snapshot de protocolo, fonte executada, métricas agregadas e hashes dos índices sintéticos por partição. Não contém coordenadas brutas, registros individuais, dados privados, credenciais ou pesos. Não integra código ao produto nem altera a branch estável.
+O runner foi preservado byte a byte com seu lock e pré-registro; o layout original tem os diretórios irmãos mrc/programa/ferramentas/geometria_imagem.py e mrcf/BANCADA_TECNICA/cloud_r7/robust_curvature.py do diretório r13. O pacote privado de auditoria inclui o layout e checkpoints originais. Não reexecute a reserva para importar experiência; use ledger portátil e hashes. R14 é hipótese registrada, sem execução automática.

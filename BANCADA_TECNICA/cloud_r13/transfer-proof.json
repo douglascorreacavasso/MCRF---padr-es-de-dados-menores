@@ -1,0 +1,106 @@
+{
+  "dry": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "8d7f2097fe94baf56a6a3274060045d15b2c4ab1b9c9cd3f4628cae9a79a65d2",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after": "0e5654f8e6b8a27e1d09c582a1b1498215f7f260cb586124eb1dcef0d8ac7060",
+    "existing": 0,
+    "added": 2400,
+    "duplicates": 0,
+    "apply": false
+  },
+  "apply": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "8d7f2097fe94baf56a6a3274060045d15b2c4ab1b9c9cd3f4628cae9a79a65d2",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after": "0e5654f8e6b8a27e1d09c582a1b1498215f7f260cb586124eb1dcef0d8ac7060",
+    "existing": 0,
+    "added": 2400,
+    "duplicates": 0,
+    "apply": true,
+    "backup": "ledger.jsonl.rollback-e3b0c44298fc"
+  },
+  "second": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "8d7f2097fe94baf56a6a3274060045d15b2c4ab1b9c9cd3f4628cae9a79a65d2",
+    "before": "0e5654f8e6b8a27e1d09c582a1b1498215f7f260cb586124eb1dcef0d8ac7060",
+    "after": "0e5654f8e6b8a27e1d09c582a1b1498215f7f260cb586124eb1dcef0d8ac7060",
+    "existing": 2400,
+    "added": 0,
+    "duplicates": 2400,
+    "apply": true
+  },
+  "rollback": {
+    "restored": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cross_round": {
+    "first": [
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "91e90c395395a88d99007be9033c17a83c9e281425abffaf8a008598f49f6377",
+        "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+        "existing": 0,
+        "added": 1880,
+        "duplicates": 0,
+        "apply": true,
+        "backup": "cross-round.jsonl.rollback-e3b0c44298fc"
+      },
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "83bcd78266f12f53e1a3f00b28471ca7a341ce32fe00c3a64034d07e43125d7b",
+        "before": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+        "after": "e1803bf1f9a108723cbf2da000e8d2ab7c8a9f68376092c3c8315759ce085b3f",
+        "existing": 1880,
+        "added": 1880,
+        "duplicates": 0,
+        "apply": true,
+        "backup": "cross-round.jsonl.rollback-6d2c614be7cc"
+      },
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "8d7f2097fe94baf56a6a3274060045d15b2c4ab1b9c9cd3f4628cae9a79a65d2",
+        "before": "e1803bf1f9a108723cbf2da000e8d2ab7c8a9f68376092c3c8315759ce085b3f",
+        "after": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "existing": 3760,
+        "added": 2400,
+        "duplicates": 0,
+        "apply": true,
+        "backup": "cross-round.jsonl.rollback-e1803bf1f9a1"
+      }
+    ],
+    "repeat": [
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "91e90c395395a88d99007be9033c17a83c9e281425abffaf8a008598f49f6377",
+        "before": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "after": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "existing": 6160,
+        "added": 0,
+        "duplicates": 1880,
+        "apply": true
+      },
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "83bcd78266f12f53e1a3f00b28471ca7a341ce32fe00c3a64034d07e43125d7b",
+        "before": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "after": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "existing": 6160,
+        "added": 0,
+        "duplicates": 1880,
+        "apply": true
+      },
+      {
+        "schema": "mrcf-transfer-receipt/v1",
+        "bundle_sha256": "8d7f2097fe94baf56a6a3274060045d15b2c4ab1b9c9cd3f4628cae9a79a65d2",
+        "before": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "after": "1585179ce7ffd9f1b59cf42cd29312f8d4abc8e8c3aaa914022241cb42d59cf6",
+        "existing": 6160,
+        "added": 0,
+        "duplicates": 2400,
+        "apply": true
+      }
+    ]
+  }
+}
