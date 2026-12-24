@@ -1,0 +1,74 @@
+{
+  "schema": "mrcf.experience-viewer.local-v7-proof.public/v1",
+  "candidate_commit": "a804a5cd8c215e02572d2754b3f3ceaf342c7ac3",
+  "candidate_version": "1.3.1-experience-viewer-candidate",
+  "scope": "Actual explicitly authorized portable V7 linkage in the native local Windows loopback application with a new isolated temporary-profile directory; no browser, build, or installation; read-only session detached and server closed.",
+  "manifest_sha256": "a484da09126653b928ffaaee61583e1e25c858454575e5fe2af093f274967887",
+  "source_blobs_verified": 10,
+  "result": {
+    "status": "pass",
+    "records": 6112,
+    "train_historical": 656,
+    "holdout": 5456,
+    "calibration_separate": 360,
+    "rounds": [
+      {
+        "round": "r3",
+        "records": 2240,
+        "outcome": "micro synthetic passed; hybrid rejected"
+      },
+      {
+        "round": "r4b",
+        "records": 352,
+        "outcome": "rejected"
+      },
+      {
+        "round": "r5",
+        "records": 1000,
+        "outcome": "passed limited synthetic scope"
+      },
+      {
+        "round": "r6",
+        "records": 800,
+        "outcome": "rejected"
+      },
+      {
+        "round": "r7",
+        "records": 400,
+        "outcome": "passed limited synthetic scope"
+      },
+      {
+        "round": "r8",
+        "records": 600,
+        "outcome": "rejected"
+      },
+      {
+        "round": "r9",
+        "records": 720,
+        "outcome": "rejected"
+      }
+    ],
+    "ui_route_http": 200,
+    "attachment_http": 200,
+    "readback_identical": true,
+    "detach_http": 200,
+    "detached_state_verified": true,
+    "server_port_closed": true
+  },
+  "safety": {
+    "portable_three_files_unchanged": true,
+    "installed_two_databases_unchanged": true,
+    "isolated_profile_unchanged": true,
+    "source_files_unchanged": true,
+    "existing_native_state_unchanged": true,
+    "raw_rows_returned": false,
+    "raw_ids_returned": false,
+    "paths_returned": false,
+    "history_recomputed": 0,
+    "database_imported": false,
+    "training": false,
+    "operational_promotion": false,
+    "installed_version_replaced": false
+  },
+  "limitations": "The actual V7 is viewable in this source candidate only; not an installed 1.2 import, not persistence, no physical browser/UI, no production deployment, no new learning evidence."
+}
