@@ -118,6 +118,15 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=="/blocos":return self._send(200,WEB_BLOCOS.read_bytes(),"text/html; charset=utf-8")
         if self.path=="/experiencias":return self._send(200,WEB_EXPERIENCIAS.read_bytes(),"text/html; charset=utf-8")
         if self.path=="/api/experiencias":return self._json(200,self.server.experience.status())
+        if self.path=="/experiencias-tecnicas":return self._send(200,WEB.with_name("index-experiencias-tecnicas.html").read_bytes(),"text/html; charset=utf-8")
+        if self.path=="/api/technical-experience":
+            if self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Consulta técnica somente leitura."})
+            try:
+                from technical_experience import configured_summary
+                return self._json(200,configured_summary())
+            except (ValueError,OSError,sqlite3.Error):
+                return self._json(422,{"erro":"Base técnica não configurada ou integridade recusada."})
+
         if self.path=="/api/blocos/demo":return self._json(200,demo_blocos())
         if self.path=="/icone.ico":
             return self._send(200,WEB.with_name("mrcf.ico").read_bytes(),"image/x-icon")
