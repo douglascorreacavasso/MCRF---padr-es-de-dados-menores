@@ -1,0 +1,21 @@
+{
+  "scope": "aggregate only; no private ledger or per-case rows",
+  "partitions": {
+    "calibration": {
+      "checkpoint_count": 160,
+      "case_count": 480,
+      "first_seed": 340000,
+      "last_seed": 340159,
+      "checkpoint_index_sha256": "1a807891b9c6c55af52af799270033359edda9583ba1a783b5122e395eadbb29"
+    },
+    "holdout": {
+      "checkpoint_count": 200,
+      "case_count": 1400,
+      "first_seed": 341000,
+      "last_seed": 341199,
+      "checkpoint_index_sha256": "2a47fa4024912bac40a8161a3698894585a672ca80babc6bd91a81bec754ea9b"
+    }
+  },
+  "index_encoding": "sorted by integer seed; sorted JSON keys, separators comma/colon, SHA256; fields seed, partition, case_count, digest, checkpoint_sha256",
+  "candidate_rejected": true
+}

@@ -1,0 +1,37 @@
+{
+  "dry": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "91e90c395395a88d99007be9033c17a83c9e281425abffaf8a008598f49f6377",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+    "existing": 0,
+    "added": 1880,
+    "duplicates": 0,
+    "apply": false
+  },
+  "apply": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "91e90c395395a88d99007be9033c17a83c9e281425abffaf8a008598f49f6377",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+    "existing": 0,
+    "added": 1880,
+    "duplicates": 0,
+    "apply": true,
+    "backup": "ledger.jsonl.rollback-e3b0c44298fc"
+  },
+  "second": {
+    "schema": "mrcf-transfer-receipt/v1",
+    "bundle_sha256": "91e90c395395a88d99007be9033c17a83c9e281425abffaf8a008598f49f6377",
+    "before": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+    "after": "6d2c614be7cc4155d8c40c508795340fb34b81345c28021f96570c2335af8097",
+    "existing": 1880,
+    "added": 0,
+    "duplicates": 1880,
+    "apply": true
+  },
+  "rollback": {
+    "restored": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
