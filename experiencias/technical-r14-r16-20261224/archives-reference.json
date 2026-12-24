@@ -1,0 +1,42 @@
+{
+  "schema": "mrcf.cooperative-experience-canonical-reference/v1",
+  "repository": "douglascorreacavasso/MRC",
+  "commit": "7bcd07a8916e683669b512c3ffcdc3832f9c5a9b",
+  "manifest": "https://github.com/douglascorreacavasso/MRC/blob/7bcd07a8916e683669b512c3ffcdc3832f9c5a9b/experiencias/technical-r14-r16-20261224/archives/MANIFEST-PORTAVEL.json",
+  "archives": [
+    {
+      "name": "MRC_MRCF_R14_FIT_REPROVADO_RESERVA_INTACTA.zip",
+      "round": "R14",
+      "bytes": 913697,
+      "sha256": "ca09db3a32ceb59e92c57a9cb5298f92c7cae4777b203c00c79d5832f794394b",
+      "git_blob_sha1": "52c6da9c5cfc66485820b6183b6164c779176829",
+      "blob_matches": true,
+      "download": "https://github.com/douglascorreacavasso/MRC/raw/7bcd07a8916e683669b512c3ffcdc3832f9c5a9b/experiencias/technical-r14-r16-20261224/archives/MRC_MRCF_R14_FIT_REPROVADO_RESERVA_INTACTA.zip"
+    },
+    {
+      "name": "MRC_MRCF_R15_FIT_IDENTIFICABILIDADE_REPROVADA_SEM_RESERVA.zip",
+      "round": "R15",
+      "bytes": 1396150,
+      "sha256": "41d465dc47e79e0ebd6e318d90f4a4ee2e75ed27fdf3c007c0d24db5c3be6ea8",
+      "git_blob_sha1": "c84535708b456a6a83bb0bb5e1d2c649f5bf77e0",
+      "blob_matches": true,
+      "download": "https://github.com/douglascorreacavasso/MRC/raw/7bcd07a8916e683669b512c3ffcdc3832f9c5a9b/experiencias/technical-r14-r16-20261224/archives/MRC_MRCF_R15_FIT_IDENTIFICABILIDADE_REPROVADA_SEM_RESERVA.zip"
+    },
+    {
+      "name": "MRC_MRCF_R16_CROSSFIT_FIT_REPROVADO_SEM_RESERVA.zip",
+      "round": "R16",
+      "bytes": 584166,
+      "sha256": "a57edcb10d76659c939bb8398b749636f57801c97522f16b5c726fcd90c500c8",
+      "git_blob_sha1": "d64210aadd50111d9b5ee9f67ad5e2b90660600c",
+      "blob_matches": true,
+      "download": "https://github.com/douglascorreacavasso/MRC/raw/7bcd07a8916e683669b512c3ffcdc3832f9c5a9b/experiencias/technical-r14-r16-20261224/archives/MRC_MRCF_R16_CROSSFIT_FIT_REPROVADO_SEM_RESERVA.zip"
+    }
+  ],
+  "observation_count": 15200,
+  "reserve_opened": false,
+  "dev_opened": false,
+  "training": false,
+  "recomputed": false,
+  "operational_promotion": false,
+  "note": "Identical synthetic archives stored once canonically in MRC, no duplicate payload."
+}
