@@ -1,0 +1,14 @@
+{
+  "version": "1.2.1",
+  "real_frozen_http": true,
+  "rv24_variants": 3,
+  "native_stats": 4,
+  "manual": true,
+  "automatic_opt_in": true,
+  "feedback": true,
+  "external_app_requests": 0,
+  "blocked_antivirus_injection": 1,
+  "external_sent": 0,
+  "js_errors": 0,
+  "host_reports": 0
+}
