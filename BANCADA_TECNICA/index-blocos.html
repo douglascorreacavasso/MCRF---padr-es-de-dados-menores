@@ -8,14 +8,14 @@ p.note{color:#aabcce} textarea{width:100%;height:160px;box-sizing:border-box;pad
 button,a{display:inline-block;border:1px solid #729bc1;border-radius:6px;padding:10px;margin:4px;color:#e9f5ff;background:#244464;text-decoration:none}
 [hidden]{display:none!important}table{border-collapse:collapse;width:100%;min-width:900px} th,td{padding:8px;text-align:left;border-bottom:1px solid #506784}.table-wrap{overflow:auto}
 </style></head><body>
-<header><h1>MRCF Técnico 1.2.1 · bancada por blocos</h1><p><a href="/">Modo simples 1.1 compatível</a></p></header>
+<header><h1>MRCF Técnico 1.2.2 · bancada por blocos</h1><p><a href="/">Modo simples 1.1 compatível</a></p></header>
 <section><h2>1. Dois lotes independentes</h2><p class="note">O bloco é a unidade da análise. As linhas dentro do mesmo bloco não aumentam o n estatístico. Dados civis de benchmark, sem pessoas, saúde, finanças ou apostas.</p>
 <label for="entrada">Relatório de medições por bloco (JSON)</label>
 <p><button id="demo">Carregar exemplo sintético V2</button><label>Arquivo local <input id="arquivo" type="file" accept="application/json,.json"></label></p>
 <textarea id="entrada" placeholder="Carregue o exemplo para ver o formato"></textarea>
 <p><label for="macro">Hipótese macro do MRC (opcional, só vínculo de proveniência)</label></p><textarea id="macro" placeholder="Cole o JSON minimizado mrc.hipotese.tecnica.v1. Não inclui dados, caminhos ou execução automática."></textarea>
 <p><label><input type="checkbox" id="registro"> Salvar o relatório mínimo e a transição no grafo desta bancada</label></p>
-<p><label><input type="checkbox" id="cainAuto" checked> Quando houver hipótese não replicada, propor novos testes CAIN R24 (desmarque para usar só MRCF)</label></p><button id="rodar">Comparar descoberta e confirmação</button><a id="exportar" hidden download="mrcf-resultado-blocos-v2.json">Exportar relatório mínimo</a>
+<p><label>Recibo do protocolo CAIN prospectivo <input id="cainProtocolReceipt" placeholder="Opcional: recibo da proposta"></label><label><input type="checkbox" id="cainIndependent"> Confirmo que estes lotes são novos, independentes e coletados sem reaproveitar os anteriores.</label></p><p><label><input type="checkbox" id="cainAuto" checked> Quando houver hipótese não replicada, propor novos testes CAIN R24 (desmarque para usar só MRCF)</label></p><button id="rodar">Comparar descoberta e confirmação</button><a id="exportar" hidden download="mrcf-resultado-blocos-v2.json">Exportar relatório mínimo</a>
 </section>
 <section><h2>2. Evidência</h2><p id="estado" role="status">Nenhum cálculo feito.</p>
 <div class="table-wrap"><table><thead><tr><th>Hipótese</th><th>ρ descoberta</th><th>p / q decisão</th><th>ρ confirmação</th><th>p / q decisão</th><th>Intervalo descritivo C</th><th>Estabilidade D / C</th><th>Estado / motivo</th></tr></thead><tbody id="tabela"></tbody></table></div>
@@ -35,7 +35,7 @@ function showCain(c){
  q('cainStatus').textContent=c.note+(c.used?' | Trabalho de busca: '+c.used:'');q('cainPlans').replaceChildren();
  for(const a of c.alternatives||[]){
   const card=document.createElement('section'),ol=document.createElement('ol');
-  for(const x of a.path){const li=document.createElement('li');li.textContent=names[x]||({fresh_independent_study:'Coletar novos dados independentes; não reutilizar lotes anteriores',correct_by:'Pré-declarar BY',correct_holm:'Pré-declarar Holm'}[x])||(x.startsWith('discovery_')?'Descoberta: '+x.split('_').at(-1)+' blocos':x.startsWith('confirmation_')?'Confirmação: '+x.split('_').at(-1)+' blocos':x);ol.append(li)}const label=document.createElement('strong');label.textContent='Novo desenho: '+a.protocol.n_descoberta+' / '+a.protocol.n_confirmacao+' blocos • '+a.protocol.correcao;card.append(label,ol);
+  for(const x of a.path){const li=document.createElement('li');li.textContent=names[x]||({fresh_independent_study:'Coletar novos dados independentes; não reutilizar lotes anteriores',correct_by:'Pré-declarar BY',correct_holm:'Pré-declarar Holm'}[x])||(x.startsWith('discovery_')?'Descoberta: '+x.split('_').at(-1)+' blocos':x.startsWith('confirmation_')?'Confirmação: '+x.split('_').at(-1)+' blocos':x);ol.append(li)}const label=document.createElement('strong');label.textContent='Novo desenho: '+a.protocol.n_descoberta+' / '+a.protocol.n_confirmacao+' blocos • '+a.protocol.correcao;card.append(label,ol);const use=document.createElement("button");use.textContent="Preparar validação com dados novos";use.onclick=()=>{q("cainProtocolReceipt").value=a.receipt;q("cainIndependent").checked=false;q("cainStatus").textContent="Cole lotes novos, conforme o protocolo; nenhuma hipótese foi confirmada."};card.append(use);
   for(const ok of [true,false]){const b=document.createElement('button');b.textContent=ok?'Útil':'Não útil';b.onclick=async()=>{try{const r=await post('/api/cain/feedback',{receipt:a.receipt,ok});q('cainStatus').textContent='Feedback isolado registrado: '+r.total;for(const x of card.querySelectorAll('button'))x.disabled=true}catch(e){q('cainStatus').textContent=e.message}};card.append(b)}
   q('cainPlans').append(card)
  }
@@ -49,8 +49,8 @@ q('arquivo').onchange=async()=>{try{const f=q('arquivo').files[0];if(!f)return;i
 q('rodar').onclick=async()=>{
  q('rodar').disabled=true;lastEvent=null;q('cainManual').disabled=true;q('cainPlans').replaceChildren(); q('exportar').hidden=true;q('tabela').replaceChildren();status.textContent='Comparando blocos…';
  try {
-  const macro=q('macro').value.trim(),d=await get('/api/blocos/analisar',{method:'POST',headers:{'Content-Type':'application/json','X-MRCF-Tecnico':'v1'},body:JSON.stringify({dataset:JSON.parse(q('entrada').value),macro:macro?JSON.parse(macro):null,registrar:q('registro').checked,cain:q('cainAuto').checked})});
-  const r=d.resultado;lastEvent=r.event_id;q('cainManual').disabled=false;if(d.cain)showCain(d.cain);
+  const macro=q('macro').value.trim(),d=await get('/api/blocos/analisar',{method:'POST',headers:{'Content-Type':'application/json','X-MRCF-Tecnico':'v1'},body:JSON.stringify({dataset:JSON.parse(q('entrada').value),macro:macro?JSON.parse(macro):null,registrar:q('registro').checked,cain:q('cainAuto').checked,cainProtocol:q('cainProtocolReceipt').value.trim()?{receipt:q('cainProtocolReceipt').value.trim(),independent:q('cainIndependent').checked}:null})});
+  const r=d.resultado;lastEvent=r.event_id;q('cainManual').disabled=false;if(d.cain)showCain(d.cain);if(d.cainProtocol)q('cainStatus').textContent=d.cainProtocol.status==='recorded'?'Prova prospectiva registrada: rede '+d.cainProtocol.neural.status+'; amostras '+d.cainProtocol.neural.count:(d.cainProtocol.note||'Prova recusada; laudo original intacto.');
   for(const a of r.achados) {
    const t=q('tabela').insertRow(),D=a.descoberta,C=a.confirmacao;
    for(const x of [a.id,fm(D.rho),fm(D.p)+' / '+fm(D.q_decisao),fm(C.rho),fm(C.p)+' / '+fm(C.q_decisao),C.intervalo?C.intervalo.map(fm).join(' a '):'—',fm(D.estabilidade)+' / '+fm(C.estabilidade),a.estado+' · '+a.motivo])t.insertCell().textContent=x;

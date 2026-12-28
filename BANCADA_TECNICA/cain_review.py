@@ -106,17 +106,48 @@ def get_graph(c):
     if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='graph'").fetchone():return None
     row=c.execute("SELECT snapshot FROM graph WHERE id=1").fetchone()
     return row[0] if row else None
+def block_fingerprints(d):
+    # Exact content digest independent of opaque block ID or row ordering.
+    # Does not claim statistical independence and never stores raw rows.
+    from blocos_tecnicos import COLUMNS
+    out=[]
+    for lot in ("descoberta","confirmacao"):
+        for b in d[lot]:
+            rr=sorted(tuple(float(x[k]) for k in COLUMNS) for x in b["linhas"])
+            out.append(digest(rr))
+    return sorted(out)
+def source_context(r,d):
+    a=r["achados"]
+    return {"nD":a[0]["n_descoberta"],"nC":a[0]["n_confirmacao"],"cor":r["correcao_decisao"],
+            "abst":sum(x["estado"]=="abster" for x in a)/len(a),"rep":sum(x["estado"]=="replicado" for x in a)/len(a),
+            "fingerprints":block_fingerprints(d)}
+def neural_features(old,proto):
+    return [old["nD"]/32,old["nC"]/32,proto["n_descoberta"]/32,proto["n_confirmacao"]/32,
+            int(proto["correcao"]=="BY"),old["abst"],old["rep"],int(old["cor"]=="BY")]
+def neural_bridge(observations,saved):
+    node=shutil.which("node")
+    if not node:raise ValueError("Neural CAIN indisponível; evidência preservada.")
+    try:
+      p=subprocess.run([node,str(ENGINE/"mrcf-neural.cjs")],input=json.dumps({"observations":observations,"saved":saved},ensure_ascii=False,separators=(",",":"),allow_nan=False),
+         encoding="utf8",text=True,capture_output=True,timeout=15,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+      o=json.loads(p.stdout)
+      if not isinstance(o.get("snapshot"),dict):raise ValueError("Resposta neural inválida.")
+      return o
+    except (OSError,ValueError,subprocess.SubprocessError):raise ValueError("Evidência registrada, rede em abstenção.") from None
 class Review:
     def __init__(self, profile):
         self.profile=profile
         self.reports=OrderedDict()
+        self.sources=OrderedDict()
         self.proposals=OrderedDict()
         self.lock=threading.RLock()
-    def remember(self,r):
+    def remember(self,r,d):
         q=make_request(r)
         with self.lock:
             self.reports[r["event_id"]]=q
-            while len(self.reports)>LIMIT:self.reports.popitem(last=False)
+            self.sources[r["event_id"]]=source_context(r,d)
+            while len(self.reports)>LIMIT:
+                key,_=self.reports.popitem(last=False);self.sources.pop(key,None)
     def propose(self,event):
         if not isinstance(event,str) or not HEX.fullmatch(event):raise ValueError("ID inválido.")
         with self.lock:
@@ -143,13 +174,54 @@ class Review:
                 with closing(sqlite3.connect(db)) as c,c:
                     c.execute("CREATE TABLE IF NOT EXISTS proposals(receipt TEXT PRIMARY KEY,proposal TEXT NOT NULL)")
                     for a in out["alternatives"]:
-                        proposal=dict(report=event,request=q,alternative=a)
+                        proposal=dict(report=event,request=q,alternative=a,source=self.sources[event])
                         c.execute("INSERT OR IGNORE INTO proposals VALUES(?,?)",(a["receipt"],canonical(proposal)))
                         self.proposals[a["receipt"]]=proposal
             except (ValueError,sqlite3.Error,OSError):
                 return dict(status="fallback",engine=VER,alternatives=[],note="Histórico CAIN não disponível; resultado MRCF permanece intacto.")
             while len(self.proposals)>LIMIT:self.proposals.popitem(last=False)
         return out
+    def validate_protocol(self,selection,r,d):
+        # Explicit authorization only; native analysis already completed unchanged.
+        if not isinstance(selection,dict) or set(selection)!={"receipt","independent"} or selection["independent"] is not True or not isinstance(selection["receipt"],str) or not HEX.fullmatch(selection["receipt"]):
+            raise ValueError("Confirme dados novos e independentes para observar o protocolo.")
+        db=self.profile/"cain24-mrcf-experiencia.sqlite"
+        if not db.exists() or db.is_symlink():raise ValueError("Proposta CAIN local não localizada.")
+        with self.lock,closing(sqlite3.connect(db)) as c,c:
+            row=c.execute("SELECT proposal FROM proposals WHERE receipt=?",(selection["receipt"],)).fetchone()
+            if not row:raise ValueError("Recibo de proposta inexistente.")
+            p=json.loads(row[0]);old=p.get("source");a=p["alternative"];proto=a["protocol"]
+            if not old or p["report"]==r["event_id"]:raise ValueError("Protocolo antigo ou mesmo relatório: recalcular dados novos.")
+            h=r["achados"]
+            if (h[0]["n_descoberta"],h[0]["n_confirmacao"],r["correcao_decisao"])!=(proto["n_descoberta"],proto["n_confirmacao"],proto["correcao"]):
+                raise ValueError("Os novos lotes precisam corresponder exatamente ao protocolo escolhido.")
+            if d["correcao"]!=proto["correcao"]:raise ValueError("Correção deve ser pré-declarada, sem ajuste após observar dados.")
+            fps=block_fingerprints(d)
+            if len(set(fps))!=len(fps) or set(fps)&set(old["fingerprints"]):raise ValueError("Reutilização exata de bloco detectada.")
+            c.execute("CREATE TABLE IF NOT EXISTS neural_evidence(event TEXT PRIMARY KEY,receipt TEXT NOT NULL UNIQUE,proof TEXT NOT NULL)")
+            c.execute("CREATE TABLE IF NOT EXISTS neural_snapshot(id INTEGER PRIMARY KEY CHECK(id=1),snapshot TEXT NOT NULL)")
+            seen=set();obs=[];cycle=1
+            for ev,rec,raw in c.execute("SELECT event,receipt,proof FROM neural_evidence ORDER BY rowid"):
+                prev=json.loads(raw)
+                if digest(prev)!=rec or prev["event"]!=ev:raise ValueError("Integridade neural divergente.")
+                seen.update(prev["fingerprints"])
+                obs.append({"receipt":rec,"x":neural_features(prev["origin"],prev["protocol"]),"y":int("abster" not in prev["states"]),"cycle":prev["cycle"]})
+                cycle=max(cycle,prev["cycle"]+1)
+            if set(fps)&seen:raise ValueError("Lotes já usados em outra evidência neural; não duplicados.")
+            states=[x["estado"] for x in h]
+            if len(states)!=4 or any(x not in ("replicado","nao-replicado","abster") for x in states):raise ValueError("Resultado técnico incompleto.")
+            proof={"event":r["event_id"],"proposal":selection["receipt"],"origin":old,"protocol":proto,"states":states,"fingerprints":fps,"cycle":cycle}
+            rec=digest(proof)
+            if len(obs)>=1000:raise ValueError("Arquivo neural cheio: preservar antes de prosseguir.")
+            c.execute("INSERT INTO neural_evidence VALUES(?,?,?)",(r["event_id"],rec,canonical(proof)))
+            obs.append({"receipt":rec,"x":neural_features(old,proto),"y":int("abster" not in states),"cycle":cycle})
+            saved=c.execute("SELECT snapshot FROM neural_snapshot WHERE id=1").fetchone()
+            try:
+                n=neural_bridge(obs,json.loads(saved[0]) if saved else None)
+                c.execute("INSERT OR REPLACE INTO neural_snapshot VALUES(1,?)",(json.dumps(n.pop("snapshot"),ensure_ascii=False,separators=(",",":"),allow_nan=False),))
+            except ValueError:
+                n={"status":"abstain_engine","count":len(obs),"score_use":"disabled"}
+            return {"status":"recorded","observation":rec,"label_evaluable":int("abster" not in states),"neural":n,"scope":"estimabilidade do protocolo; não hipótese verdadeira nem previsão"}
     def feedback(self,receipt,ok):
         if not isinstance(receipt,str) or not HEX.fullmatch(receipt) or type(ok) is not bool:raise ValueError("Feedback inválido.")
         with self.lock:
@@ -169,4 +241,5 @@ class Review:
                     c.execute("INSERT INTO feedback VALUES (?,?,?)",(receipt,int(ok),canonical(p)))
                 total=c.execute("SELECT count(*) FROM feedback").fetchone()[0]
             return dict(status="recorded",total=total,graph_feedback=True,learned_neural_weights=False)
+
 

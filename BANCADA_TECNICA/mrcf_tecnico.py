@@ -13,7 +13,7 @@ import webbrowser
 from grafo_aprendizado import GrafoAprendizado
 from motor_tecnico import analisar, canonical, demo
 from blocos_tecnicos import Cache, demo as demo_blocos
-VERSION="1.2.1"
+VERSION="1.2.2"
 from cain_review import Review
 
 WEB=Path(__file__).with_name("index-tecnico.html")
@@ -138,12 +138,15 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(d,dict) or set(d)!=expected:raise ValueError("Pedido fora do contrato CAIN.")
                 return self._json(200,self.server.creative.propose(d["event"]) if "event" in d else self.server.creative.feedback(d["receipt"],d["ok"]))
             expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
-            if not isinstance(d,dict) or (set(d)!=expected and not (blocos and set(d)==expected|{"cain"} and type(d["cain"]) is bool)) or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            if not isinstance(d,dict) or (set(d)!=expected and not (blocos and expected<=set(d)<=expected|{"cain","cainProtocol"} and type(d.get("cain",False)) is bool)) or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
             if blocos:
                 r,reuso=self.server.cache_blocos.run(d["dataset"],d["macro"])
                 if d["registrar"]:self.server.store.save(r)
-                self.server.creative.remember(r)
+                self.server.creative.remember(r,d["dataset"])
                 extra={"cain":self.server.creative.propose(r["event_id"])} if d.get("cain") and any(a["estado"]!="replicado" for a in r["achados"]) else {}
+                if d.get("cainProtocol") is not None:
+                    try:extra["cainProtocol"]=self.server.creative.validate_protocol(d["cainProtocol"],r,d["dataset"])
+                    except (ValueError,sqlite3.Error) as e:extra["cainProtocol"]={"status":"abstain","note":str(e)}
                 return self._json(200,{**extra,"resultado":r,"gravado":d["registrar"],"reuso_cache":reuso,
                    "metadados":{"unidade":"blocos independentes, não linhas","intervalos":"bootstrap percentil descritivo"}})
             r=analisar(d["dataset"])
@@ -167,6 +170,8 @@ def main():
         run_blocos()
         from prova_cain import run as run_cain
         run_cain()
+        from prova_neural_cain import run as run_neural
+        run_neural()
         return 0
     p=root(a.perfil)
     with App(p,a.porta) as server:

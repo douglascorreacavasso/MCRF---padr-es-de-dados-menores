@@ -15,7 +15,7 @@ def run():
         p=Path(t)/"profile"
         b,stop=serve(p)
         try:
-            ck("version",req(b,"/api/estado")[1]["version"]=="1.2.1")
+            ck("version",req(b,"/api/estado")[1]["version"]=="1.2.2")
             d=req(b,"/api/blocos/demo")[1]
             base=req(b,"/api/blocos/analisar",{"dataset":d,"registrar":False,"macro":None})[1]
             ck("baseline no CAIN", "cain" not in base)

@@ -38,7 +38,7 @@ sealed class Window:ChromeWindow {
   backend=Process.Start(start)??throw new IOException("Motor não iniciou.");
   using var client=new HttpClient(){Timeout=TimeSpan.FromSeconds(2)};
   bool ready=false;
-  for(int i=0;i<100;i++){if(closing)return;if(backend.HasExited)throw new IOException("Motor encerrou.");try{using var doc=JsonDocument.Parse(await client.GetStringAsync(origin+"/api/estado"));if(doc.RootElement.GetProperty("version").GetString()=="1.2.1"){ready=true;break;}}catch(Exception ex) when(ex is HttpRequestException or TaskCanceledException or JsonException or KeyNotFoundException){}await Task.Delay(200);}
+  for(int i=0;i<100;i++){if(closing)return;if(backend.HasExited)throw new IOException("Motor encerrou.");try{using var doc=JsonDocument.Parse(await client.GetStringAsync(origin+"/api/estado"));if(doc.RootElement.GetProperty("version").GetString()=="1.2.2"){ready=true;break;}}catch(Exception ex) when(ex is HttpRequestException or TaskCanceledException or JsonException or KeyNotFoundException){}await Task.Delay(200);}
   if(!ready)throw new IOException("Motor não respondeu.");
   var userData=profile==null?Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MRCF Tecnico Blocos Candidato","WebView2"):Path.Combine(profile,"webview2");
   var env=await CoreWebView2Environment.CreateAsync(null,userData);await view.EnsureCoreWebView2Async(env);
@@ -64,7 +64,7 @@ sealed class Window:ChromeWindow {
       bool parity=JsonSerializer.Serialize(JsonDocument.Parse(direct).RootElement)==JsonSerializer.Serialize(JsonDocument.Parse(via).RootElement);
       var uri=core.Source;using(var shot=File.Create(proof+(uri.EndsWith("/blocos")?".blocks.png":".simple.png")))await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,shot);
       if(uri.EndsWith("/")){if(initial!="true"||!parity)throw new IOException("Controles/rota inicial");core.Navigate(origin+"/blocos");}
-      else if(uri.EndsWith("/blocos")){var controls=await core.ExecuteScriptAsync("document.querySelectorAll('.mrc-shell-controls button').length===3");var blocks=await qaClient.GetStringAsync(origin+"/api/blocos/demo");var blockVia=await BrowserJson(core,"/api/blocos/demo");bool p2=JsonSerializer.Serialize(JsonDocument.Parse(blocks).RootElement)==JsonSerializer.Serialize(JsonDocument.Parse(blockVia).RootElement);File.WriteAllText(proof,JsonSerializer.Serialize(new{simpleParity=parity,blocksParity=p2,controls=controls=="true",profileIsolated=profile!=null,backendVersion="1.2.1",scope="read-only synthetic demo routes; no analysis, no report writes"}));Close();}
+      else if(uri.EndsWith("/blocos")){var controls=await core.ExecuteScriptAsync("document.querySelectorAll('.mrc-shell-controls button').length===3");var blocks=await qaClient.GetStringAsync(origin+"/api/blocos/demo");var blockVia=await BrowserJson(core,"/api/blocos/demo");bool p2=JsonSerializer.Serialize(JsonDocument.Parse(blocks).RootElement)==JsonSerializer.Serialize(JsonDocument.Parse(blockVia).RootElement);File.WriteAllText(proof,JsonSerializer.Serialize(new{simpleParity=parity,blocksParity=p2,controls=controls=="true",profileIsolated=profile!=null,backendVersion="1.2.2",scope="read-only synthetic demo routes; no analysis, no report writes"}));Close();}
     }catch(Exception error){File.WriteAllText(proof,error.ToString());Close();}
    };
   }

@@ -1,6 +1,6 @@
 ; MRCF Técnico: instalador local, estatística civil, sem motor Mega ou dados.
 #ifndef BuildVersion
-#define BuildVersion "1.2.1"
+#define BuildVersion "1.2.2"
 #endif
 #ifndef Suffix
 #define Suffix "Candidato"
