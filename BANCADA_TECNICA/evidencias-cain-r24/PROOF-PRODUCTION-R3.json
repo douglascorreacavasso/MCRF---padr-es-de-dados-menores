@@ -1,0 +1,37 @@
+{
+  "status": "PASS_INSTALLED",
+  "version": "1.2.1",
+  "localPayloadHashes": 146,
+  "rollbackPayloadHashes": 109,
+  "dataPreservedHashes": 2,
+  "sourceCommit": "0e7e89ec49aeb3ac6792a6c84293561b2029f278",
+  "ci": "52312545930",
+  "installerSha": "48E240D8EBAA1F894F697BEC839601B387C1748A3B8930F9E738A05E21AC1533",
+  "MRC": "untouched",
+  "entrypoint": "MRCF-Tecnico-Shell.exe",
+  "entrypointInstalledHttpUI": {
+    "version": "1.2.1",
+    "real_frozen_http": true,
+    "rv24_variants": 3,
+    "native_stats": 4,
+    "manual": true,
+    "automatic_opt_in": true,
+    "feedback": true,
+    "external_app_requests": 0,
+    "blocked_antivirus_injection": 1,
+    "external_sent": 0,
+    "js_errors": 0,
+    "host_reports": 0
+  },
+  "entrypointInstalledShell": {
+    "simpleParity": true,
+    "blocksParity": true,
+    "controls": true,
+    "profileIsolated": true,
+    "backendVersion": "1.2.1",
+    "scope": "read-only synthetic demo routes; no analysis, no report writes"
+  },
+  "shortcutVerified": true,
+  "actualDataPreserved": true,
+  "qaRemoved": true
+}
