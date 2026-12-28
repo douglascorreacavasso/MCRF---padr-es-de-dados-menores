@@ -13,7 +13,8 @@ import webbrowser
 from grafo_aprendizado import GrafoAprendizado
 from motor_tecnico import analisar, canonical, demo
 from blocos_tecnicos import Cache, demo as demo_blocos
-VERSION="1.2.0"
+VERSION="1.2.1"
+from cain_review import Review
 
 WEB=Path(__file__).with_name("index-tecnico.html")
 WEB_BLOCOS=Path(__file__).with_name("index-blocos.html")
@@ -84,6 +85,7 @@ class App(ThreadingHTTPServer):
         self.store=Store(p)
         self.budget=threading.BoundedSemaphore(1)
         self.cache_blocos=Cache()
+        self.creative=Review(p)
         super().__init__(("127.0.0.1",port),Handler)
 
 
@@ -119,7 +121,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local() or self.headers.get("X-MRCF-Tecnico")!="v1":return self._json(403,{"erro":"Origem não autorizada."})
         blocos=self.path=="/api/blocos/analisar"
-        if not blocos and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
+        creative=self.path in ("/api/cain/revisar","/api/cain/feedback")
+        if not blocos and not creative and self.path!="/api/analisar":return self._json(404,{"erro":"Rota inexistente."})
         if not self.server.budget.acquire(blocking=False):return self._json(429,{"erro":"Bancada ocupada."})
         try:
             if self.headers.get_content_type()!="application/json":raise ValueError("É necessário JSON.")
@@ -130,12 +133,18 @@ class Handler(BaseHTTPRequestHandler):
                 if len(result)!=len(pairs):raise ValueError("Campo duplicado no JSON.")
                 return result
             d=json.loads(self.rfile.read(n),object_pairs_hook=strict)
+            if creative:
+                expected={"event"} if self.path=="/api/cain/revisar" else {"receipt","ok"}
+                if not isinstance(d,dict) or set(d)!=expected:raise ValueError("Pedido fora do contrato CAIN.")
+                return self._json(200,self.server.creative.propose(d["event"]) if "event" in d else self.server.creative.feedback(d["receipt"],d["ok"]))
             expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
-            if not isinstance(d,dict) or set(d)!=expected or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
+            if not isinstance(d,dict) or (set(d)!=expected and not (blocos and set(d)==expected|{"cain"} and type(d["cain"]) is bool)) or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
             if blocos:
                 r,reuso=self.server.cache_blocos.run(d["dataset"],d["macro"])
                 if d["registrar"]:self.server.store.save(r)
-                return self._json(200,{"resultado":r,"gravado":d["registrar"],"reuso_cache":reuso,
+                self.server.creative.remember(r)
+                extra={"cain":self.server.creative.propose(r["event_id"])} if d.get("cain") and any(a["estado"]!="replicado" for a in r["achados"]) else {}
+                return self._json(200,{**extra,"resultado":r,"gravado":d["registrar"],"reuso_cache":reuso,
                    "metadados":{"unidade":"blocos independentes, não linhas","intervalos":"bootstrap percentil descritivo"}})
             r=analisar(d["dataset"])
             if d["registrar"]:self.server.store.save(r)
@@ -156,6 +165,8 @@ def main():
         run()
         from prova_blocos import run as run_blocos
         run_blocos()
+        from prova_cain import run as run_cain
+        run_cain()
         return 0
     p=root(a.perfil)
     with App(p,a.porta) as server:

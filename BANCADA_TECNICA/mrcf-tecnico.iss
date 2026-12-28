@@ -1,12 +1,15 @@
 ; MRCF Técnico: instalador local, estatística civil, sem motor Mega ou dados.
 #ifndef BuildVersion
-#define BuildVersion "1.2.0"
+#define BuildVersion "1.2.1"
 #endif
 #ifndef Suffix
 #define Suffix "Candidato"
 #endif
 #ifndef SetupOut
 #define SetupOut "..\_build_mrcf\setup"
+#endif
+#ifndef PayloadDir
+#define PayloadDir "..\_build_mrcf\dist\MRCF-Tecnico"
 #endif
 #define ChannelId "douglas.mrcf.tecnico.blocos." + Suffix
 [Setup]
@@ -34,11 +37,11 @@ OutputBaseFilename=MRCF-Tecnico-Blocos-{#Suffix}-{#BuildVersion}-Windows-x64
 SetupIconFile=mrcf.ico
 AppUpdatesURL=https://github.com/douglascorreacavasso/MCRF---padr-es-de-dados-menores
 [Files]
-Source: "..\_build_mrcf\dist\MRCF-Tecnico\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{autoprograms}\MRCF Tecnico Blocos {#Suffix}"; Filename: "{app}\MRCF-Tecnico.exe"; WorkingDir: "{app}"
+Name: "{autoprograms}\MRCF Tecnico Blocos {#Suffix}"; Filename: "{app}\MRCF-Tecnico-Shell.exe"; WorkingDir: "{app}"
 [Run]
-Filename: "{app}\MRCF-Tecnico.exe"; Description: "Abrir MRCF Tecnico"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\MRCF-Tecnico-Shell.exe"; Description: "Abrir MRCF Tecnico"; Flags: nowait postinstall skipifsilent
 [Code]
 const DeployKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#ChannelId}_is1';
 function NextNumber(var S: String): Integer;
@@ -64,3 +67,4 @@ begin
     if A < B then Exit;
   end;
 end;
+
