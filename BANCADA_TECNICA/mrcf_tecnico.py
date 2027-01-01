@@ -78,6 +78,35 @@ class Store:
             return json.loads(row[0])
 
 
+def technical_payload(service, path, d):
+    blocos=path=="/api/blocos/analisar"
+    creative=path in ("/api/cain/revisar","/api/cain/feedback")
+    if not blocos and not creative and path!="/api/analisar":raise ValueError("Rota inexistente.")
+    if creative:
+        expected = {'event'} if path == '/api/cain/revisar' else {'receipt', 'ok'}
+        if not isinstance(d, dict) or set(d) != expected:
+            raise ValueError('Pedido fora do contrato CAIN.')
+        return service.creative.propose(d['event']) if 'event' in d else service.creative.feedback(d['receipt'], d['ok'])
+    expected = {'dataset', 'registrar', 'macro'} if blocos else {'dataset', 'registrar'}
+    if not isinstance(d, dict) or (set(d) != expected and (not (blocos and expected <= set(d) <= expected | {'cain', 'cainProtocol'} and (type(d.get('cain', False)) is bool)))) or type(d['registrar']) is not bool:
+        raise ValueError('Pedido fora do contrato.')
+    if blocos:
+        r, reuso = service.cache_blocos.run(d['dataset'], d['macro'])
+        if d['registrar']:
+            service.store.save(r)
+        service.creative.remember(r, d['dataset'])
+        extra = {'cain': service.creative.propose(r['event_id'])} if d.get('cain') and any((a['estado'] != 'replicado' for a in r['achados'])) else {}
+        if d.get('cainProtocol') is not None:
+            try:
+                extra['cainProtocol'] = service.creative.validate_protocol(d['cainProtocol'], r, d['dataset'])
+            except (ValueError, sqlite3.Error) as e:
+                extra['cainProtocol'] = {'status': 'abstain', 'note': str(e)}
+        return {**extra, 'resultado': r, 'gravado': d['registrar'], 'reuso_cache': reuso, 'metadados': {'unidade': 'blocos independentes, não linhas', 'intervalos': 'bootstrap percentil descritivo'}}
+    r = analisar(d['dataset'])
+    if d['registrar']:
+        service.store.save(r)
+    return {'resultado': r, 'gravado': d['registrar'], 'metadados': {'q': 'Benjamini-Yekutieli, separadamente por lote (4 hipóteses fixas)', 'permutacoes': 1999, 'escopo': 'associação, não causalidade; hipótese ausente não prova ausência'}}
+
 class App(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=8
@@ -133,30 +162,33 @@ class Handler(BaseHTTPRequestHandler):
                 if len(result)!=len(pairs):raise ValueError("Campo duplicado no JSON.")
                 return result
             d=json.loads(self.rfile.read(n),object_pairs_hook=strict)
-            if creative:
-                expected={"event"} if self.path=="/api/cain/revisar" else {"receipt","ok"}
-                if not isinstance(d,dict) or set(d)!=expected:raise ValueError("Pedido fora do contrato CAIN.")
-                return self._json(200,self.server.creative.propose(d["event"]) if "event" in d else self.server.creative.feedback(d["receipt"],d["ok"]))
-            expected={"dataset","registrar","macro"} if blocos else {"dataset","registrar"}
-            if not isinstance(d,dict) or (set(d)!=expected and not (blocos and expected<=set(d)<=expected|{"cain","cainProtocol"} and type(d.get("cain",False)) is bool)) or type(d["registrar"]) is not bool:raise ValueError("Pedido fora do contrato.")
-            if blocos:
-                r,reuso=self.server.cache_blocos.run(d["dataset"],d["macro"])
-                if d["registrar"]:self.server.store.save(r)
-                self.server.creative.remember(r,d["dataset"])
-                extra={"cain":self.server.creative.propose(r["event_id"])} if d.get("cain") and any(a["estado"]!="replicado" for a in r["achados"]) else {}
-                if d.get("cainProtocol") is not None:
-                    try:extra["cainProtocol"]=self.server.creative.validate_protocol(d["cainProtocol"],r,d["dataset"])
-                    except (ValueError,sqlite3.Error) as e:extra["cainProtocol"]={"status":"abstain","note":str(e)}
-                return self._json(200,{**extra,"resultado":r,"gravado":d["registrar"],"reuso_cache":reuso,
-                   "metadados":{"unidade":"blocos independentes, não linhas","intervalos":"bootstrap percentil descritivo"}})
-            r=analisar(d["dataset"])
-            if d["registrar"]:self.server.store.save(r)
-            return self._json(200,{"resultado":r,"gravado":d["registrar"],"metadados":{
-               "q":"Benjamini-Yekutieli, separadamente por lote (4 hipóteses fixas)",
-               "permutacoes":1999,"escopo":"associação, não causalidade; hipótese ausente não prova ausência"}})
+            return self._json(200,technical_payload(self.server,self.path,d))
         except (ValueError,TypeError,TimeoutError,RecursionError,OverflowError) as e:return self._json(422,{"erro":str(e)})
         finally:self.server.budget.release()
 
+
+class EmbeddedTechnical:
+    """Same validated computation, separate explicitly approved profile, no new process."""
+    def __init__(self,profile):
+        if not profile:raise ValueError("Perfil técnico precisa de configuração explícita.")
+        existing=Path(profile)
+        if not existing.is_absolute() or existing.is_symlink() or not (existing/DATA_MARKER).is_file() or (existing/DATA_MARKER).is_symlink():raise ValueError("Perfil técnico existente e marcado é obrigatório; nenhuma pasta será criada.")
+        self.store=Store(root(profile));self.budget=threading.BoundedSemaphore(1)
+        self.cache_blocos=Cache();self.creative=Review(self.store.p)
+    def call(self,action,d):
+        routes={"simple":"/api/analisar","blocks":"/api/blocos/analisar","review":"/api/cain/revisar","feedback":"/api/cain/feedback"}
+        if action in ("demo","demo_blocks","status"):
+            if d!={}:raise ValueError("Parâmetros inesperados.")
+            return demo() if action=="demo" else demo_blocos() if action=="demo_blocks" else {"version":VERSION,**self.store.summary()}
+        if action=="export":
+            if type(d)!=dict or set(d)!={"event"}:raise ValueError("ID necessário.")
+            return self.store.export(d["event"])
+        if action not in routes:raise ValueError("Ação técnica desconhecida.")
+        limit=MAX_BODY_BLOCOS if action=="blocks" else MAX_BODY
+        if len(canonical(d))>limit:raise ValueError("JSON acima do limite.")
+        if not self.budget.acquire(blocking=False):raise ValueError("Bancada ocupada.")
+        try:return technical_payload(self,routes[action],d)
+        finally:self.budget.release()
 
 def main():
     ap=argparse.ArgumentParser()
