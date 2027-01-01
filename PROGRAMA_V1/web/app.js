@@ -11,7 +11,77 @@ async function api(acao, dados = {}) {
   const r = await fetch('/api/sutil/' + acao, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
   const j = await r.json(); if (!r.ok) throw new Error(j.erro || ('erro ' + r.status)); return j;
 }
-function tela(html) { $('#conteudo').innerHTML = html; }
+// Embed read-only campaign observation in an existing native panel.
+function campaignView(host,request,style="MRC") {
+ if(host.querySelector(":scope > [data-native-campaign-view]"))return;
+ const p=document.createElement("section");p.dataset.nativeCampaignView="1";p.className=style==="MRC"?"vidro painel":"caixa";
+ const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+ const header=el("h3","Campanhas em acompanhamento · somente leitura");
+ const description=el("p","Lotes externos: os trabalhadores existentes continuam independentes. Checkpoints não comprovam resultado ou treino.");description.className="sub";
+ const refresh=el("button","Atualizar observação"),status=el("p"),rows=el("div");refresh.className="bt sec";status.setAttribute("role","status");p.append(header,description,refresh,status,rows);host.append(p);
+ const labels={manifest_or_path_hold:"Retido: manifesto ou caminho",directory_hold:"Pasta indisponível",checkpoint_conflict:"Checkpoints inválidos ou regressão",checkpoints_complete:"Todos os checkpoints presentes · validação final pendente",pause_requested:"Pausa solicitada · não confirma parada",progress_observed:"Avanço observado",recent_checkpoint:"Checkpoint recente · processo não comprovado",no_recent_progress:"Sem avanço recente",awaiting_checkpoint:"Aguardando primeiro checkpoint"};
+ let busy=false,timer;
+ async function poll(){
+  if(busy||!p.isConnected)return;clearTimeout(timer);if(document.visibilityState==="hidden"){timer=setTimeout(poll,15000);return;}busy=true;refresh.disabled=true;
+  try{
+   const d=await request();if(d.schema!=="campanha-observada/1"||!Array.isArray(d.rows))throw Error("Resposta incompatível");
+   rows.replaceChildren();
+   status.textContent=d.configured?"Observação em "+new Date(d.observed_at*1000).toLocaleString("pt-BR"):"Sem descritor autorizado ou descritor inválido · nada iniciado";
+   for(const r of d.rows){
+    const box=el("div");box.className="caixa";const progress=el("progress");progress.max=r.total_lots;progress.setAttribute("aria-label",r.id+" "+r.engine);
+    if(Number.isInteger(r.accepted_lots))progress.value=r.accepted_lots;else progress.hidden=true;
+    box.append(el("h4",r.id+" · "+r.engine),el("p",labels[r.status]||"Estado desconhecido"),progress,
+     el("p",(r.accepted_lots===null?"—":r.accepted_lots.toLocaleString("pt-BR"))+" / "+r.total_lots.toLocaleString("pt-BR")+" lotes; "+(r.accepted_evaluations===null?"—":r.accepted_evaluations.toLocaleString("pt-BR"))+" / "+r.total_evaluations.toLocaleString("pt-BR")+" avaliações de lotes. Rejeitados: "+(r.rejected_files??"—")));
+    rows.append(box);
+   }
+  }catch(e){rows.replaceChildren();status.textContent="Observação indisponível; progresso não confirmado.";}
+  finally{busy=false;refresh.disabled=false;if(p.isConnected)timer=setTimeout(poll,15000);}
+ }
+ refresh.onclick=poll; // first request occurs after host mounting, no worker control.
+ requestAnimationFrame(poll);
+}
+
+function nativeTechnical(host){
+ const box=document.createElement("section");box.className="caixa";box.dataset.nativeTechnical="1";
+ const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+ const heading=el("h3","Modo técnico · análise de benchmarks"),note=el("p","Somente conjuntos civis de benchmark; mantém protocolo de confirmação independente. Não usar dados pessoais, saúde, finanças ou apostas.");note.className="sub";
+ const state=el("p","Verificando perfil…");state.setAttribute("role","status");const mode=el("select");mode.setAttribute("aria-label","Modo técnico");
+ for(const [id,text] of [["simple","Simples · quatro hipóteses"],["blocks","Blocos independentes"]]){const o=el("option",text);o.value=id;mode.append(o);}
+ const input=el("textarea");input.setAttribute("aria-label","JSON de benchmark");input.placeholder="JSON de descoberta e confirmação";
+ const macro=el("textarea");macro.setAttribute("aria-label","Macro opcional");macro.placeholder="Macro opcional (JSON)";
+ const reg=el("input");reg.type="checkbox";const lreg=el("label","Registrar laudo ");lreg.append(reg);
+ const cain=el("input");cain.type="checkbox";const lc=el("label","Propor revisão CAIN ");lc.append(cain);
+ const protocol=el("input");protocol.placeholder="Recibo de protocolo opcional";protocol.setAttribute("aria-label","Recibo protocolo");
+ const independent=el("input");independent.type="checkbox";const li=el("label","Confirmo lotes independentes ");li.append(independent);
+ const demo=el("button","Carregar exemplo sintético"),run=el("button","Analisar e verificar"),review=el("button","Revisar com CAIN"),exp=el("button","Exportar laudo"),read=el("button","Consultar estado");
+ for(const b of [demo,run,review,exp,read]){b.className="bt sec";b.disabled=true;}
+ const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label","Arquivo JSON de benchmark");file.onchange=async()=>{const f=file.files[0];if(!f)return;if(f.size>262144){state.textContent="Arquivo acima de 256 KiB.";return;}input.value=await f.text();};
+ const summary=el("div");summary.setAttribute("role","status");const result=el("pre");result.style.whiteSpace="pre-wrap";const details=el("details");details.append(el("summary","Recibo completo (JSON)"),result);
+ const feedback=el("div");let last=null,lastSaved=false,available=false,busy=false,lastMode=null;
+ const warn=el("p","O perfil técnico é separado e não substitui o histórico SUTIL.");
+ box.append(heading,note,state,mode,file,input,macro,lreg,lc,protocol,li,demo,run,review,exp,read,warn,summary,details,feedback);host.append(box);
+ const sync=()=>{const blocks=mode.value==="blocks";macro.hidden=lc.hidden=protocol.hidden=li.hidden=!blocks;demo.disabled=run.disabled=read.disabled=!available||busy;review.disabled=!available||busy||!last||lastMode!=="blocks";exp.disabled=!available||busy||!lastSaved;};
+ const show=(obj)=>{feedback.replaceChildren();summary.replaceChildren();result.textContent=JSON.stringify(obj,null,2);
+ const report=obj?.resultado;if(report&&Array.isArray(report.achados)){summary.append(el("h4","Evidência · "+report.achados.length+" hipóteses"),el("p","Recibo "+report.event_id+(obj.gravado?" · laudo registrado":" · não registrado")+(obj.reuso_cache?" · reuso do cache":"")));
+ const table=el("table"),head=el("tr");for(const h of ["Hipótese","Descoberta / confirmação","q descoberta / confirmação","Estado"])head.append(el("th",h));table.append(head);
+ for(const a of report.achados){const tr=el("tr");for(const v of [a.id,(a.n_descoberta??"—")+" / "+(a.n_confirmacao??"—"),(a.q_descoberta??"—")+" / "+(a.q_confirmacao??"—"),a.estado])tr.append(el("td",String(v??"—")));table.append(tr);}summary.append(table);
+ }else if(obj?.note)summary.append(el("p",obj.note));else if(Number.isInteger(obj?.relatorios))summary.append(el("p",obj.relatorios+" laudos registrados."));
+ const options=obj?.cain?.alternatives||obj?.alternatives||[];if(Array.isArray(options))for(const o of options){if(typeof o.receipt!=="string")continue;const card=el("div",JSON.stringify(o.protocol||{}));const use=el("button","Preparar nova validação");use.className="mini";use.onclick=()=>{protocol.value=o.receipt;independent.checked=false;state.textContent="Cole novos lotes independentes; não há confirmação.";};card.append(use);for(const ok of [true,false]){const b=el("button",ok?"Útil":"Não útil");b.className="mini";b.onclick=()=>action(async()=>{show(await api("technical_feedback",{receipt:o.receipt,ok}));});card.append(b);}feedback.append(card);}};
+ async function action(fn){if(!available||busy)return;busy=true;sync();try{await fn();state.textContent="Resposta da bancada integrada.";}catch(e){state.textContent="Não executado: "+e.message;}finally{busy=false;sync();}}
+ mode.onchange=()=>{last=null;lastSaved=false;lastMode=null;sync();};
+ demo.onclick=()=>action(async()=>{input.value=JSON.stringify(await api(mode.value==="blocks"?"technical_demo_blocks":"technical_demo"),null,2);});
+ run.onclick=()=>action(async()=>{last=null;lastSaved=false;lastMode=null;const d={dataset:JSON.parse(input.value),registrar:reg.checked};if(mode.value==="blocks"){d.macro=macro.value.trim()?JSON.parse(macro.value):null;d.cain=cain.checked;d.cainProtocol=protocol.value.trim()?{receipt:protocol.value.trim(),independent:independent.checked}:null;}const o=await api(mode.value==="blocks"?"technical_blocks":"technical_simple",d);last=o.resultado?.event_id||null;lastMode=mode.value;lastSaved=o.gravado===true;show(o);});
+ review.onclick=()=>action(async()=>show(await api("technical_review",{event:last})));
+ read.onclick=()=>action(async()=>show(await api("technical_status",{})));
+ exp.onclick=()=>action(async()=>{const r=await api("technical_export",{event:last});if(!r)throw Error("Laudo não encontrado");const u=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));const a=el("a");a.href=u;a.download="mrcf-laudo-"+last+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);});
+ api("technical_profile",{}).then(x=>{available=x.configured===true&&x.ready===true;state.textContent=available?"Perfil técnico autorizado · nenhuma análise iniciada.":"Perfil técnico não configurado · controles retidos.";sync();}).catch(()=>{state.textContent="Bancada técnica indisponível.";sync();});sync();
+}
+
+function tela(html) {
+ const host=$('#conteudo');host.innerHTML=html;
+ if(E.aba==="varredura"){campaignView(host,()=>api("campaign_observation",{}),"MRCF");nativeTechnical(host);}
+}
+
 function erro(e) { tela(`<div class="erro"><b>Não deu certo:</b> ${esc(e.message || e)}</div>`); }
 function abas() {
   $('#abas').innerHTML = '<span class="marca">SUTIL</span>' + ABAS.map(([k, t, i]) => k === '|' ? '<span class="sep"></span>' : `<button data-aba="${k}" class="${k === E.aba ? 'on' : ''}">${typeof ico === 'function' ? ico(i, 20) : ''}${t}</button>`).join('');
@@ -146,7 +216,7 @@ const TELAS = {
   },
   async codigo() {
     tela(`<h1>Código · suspeitas de lógica</h1><p class="sub">O SUTIL (o miúdo) e o MCR (a massa) varrem a pasta inteira de um programa, sem limite de contexto, e listam o que parece erro de lógica: arquivo, linha e motivo. Só lê; nada é executado nem alterado.</p>
-      <div class="caixa">Pasta do programa: <input id="cod-pasta" size="70" value="${esc(E.cod_pasta || 'C:\\Users\\Douglas\\Downloads\\ARCH-NEURAL 3D-MNLS v3')}">
+      <div class="caixa">Pasta do programa: <input id="cod-pasta" size="70" value="${esc(E.cod_pasta || 'E:\pasta\programa')}">
       <label style="margin-left:10px"><input type="checkbox" id="cod-raiz" ${E.cod_raiz !== false ? 'checked' : ''}> só a pasta de cima</label>
       <div style="margin-top:10px"><button class="bt" data-acao="codigo">Varrer o código</button></div></div><div id="cod-saida">${E.cod ? htmlCodigo(E.cod) : ''}</div>`);
   },
